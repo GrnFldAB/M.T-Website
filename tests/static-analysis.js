@@ -71,8 +71,9 @@ assert(!html.match(/<title>\s*<\/title>/), 'title is not empty');
 
 // Canonical & hreflang
 assert(html.includes('rel="canonical"'), 'canonical link present');
-assert((html.match(/hreflang/g) || []).length >= 4, 'At least 4 hreflang entries present');
+assert(html.includes('hreflang="en"'), 'en hreflang present');
 assert(html.includes('hreflang="x-default"'), 'x-default hreflang present');
+assert(!/hreflang="[^"]+" href="https:\/\/monoterra\.eu\/(fr|it|sv)\//.test(html), 'No hreflang alternates pointing at unpublished locale pages');
 
 // ─── 3. JSON-LD SCHEMA ───────────────────────────────────────────────────────
 section('3. JSON-LD SCHEMA');
