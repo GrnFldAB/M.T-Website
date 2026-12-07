@@ -69,6 +69,12 @@ assert(!html.match(/<title>\s*<\/title>/), 'title is not empty');
   assert(html.includes(`name="${name}"`), `Twitter card tag present: ${name}`);
 });
 
+// Contact and privacy stay on monoterra.eu
+assert(!html.includes('greenfieldgroup.eu'), 'No links to the old greenfieldgroup.eu domain');
+assert(html.includes('href="mailto:info@monoterra.eu?subject='), 'Briefing CTA opens a pre-filled email to info@monoterra.eu');
+assert(html.includes('href="privacy.html"'), 'Privacy policy linked on monoterra.eu');
+assert(fs.existsSync(path.join(__dirname, '..', 'privacy.html')), 'privacy.html exists');
+
 // Canonical & hreflang
 assert(html.includes('rel="canonical"'), 'canonical link present');
 assert(html.includes('hreflang="en"'), 'en hreflang present');

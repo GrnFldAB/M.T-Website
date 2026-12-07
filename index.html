@@ -1388,6 +1388,28 @@
     }
     .cta-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .cta-btn:active { transform: translateY(0); }
+    .cta-alt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--text-tertiary-dark);
+      margin-top: 20px;
+      line-height: 1.8;
+    }
+    .cta-alt a { color: var(--warm-off-white); text-decoration: underline; text-underline-offset: 3px; }
+    .cta-copy {
+      font: inherit;
+      color: var(--warm-accent);
+      background: none;
+      border: 1px solid rgba(212, 201, 185, 0.3);
+      padding: 2px 10px;
+      margin-left: 8px;
+      cursor: pointer;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+    .cta-copy:hover { border-color: var(--warm-accent); }
 
     .cta-footer {
       font-family: var(--font-mono);
@@ -1789,7 +1811,7 @@
       </a>
     </div>
     <div class="nav-links">
-      <a href="#problem" class="nav-link">[ THE MATERIAL ]</a>
+      <a href="#lyten-intro" class="nav-link">[ THE MATERIAL ]</a>
       <a href="#data-story" class="nav-link">[ THE DATA ]</a>
       <!-- Language switcher (.nav-lang) removed until FR/IT pages exist; restore alongside their hreflang tags. -->
       <a href="#cta" class="nav-btn">REQUEST TECHNICAL BRIEFING</a>
@@ -1804,7 +1826,7 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-label="Navigation menu">
     <a href="#hero">Home</a>
-    <a href="#problem">The Material</a>
+    <a href="#lyten-intro">The Material</a>
     <a href="#data-story">The Data</a>
     <a href="#execution">FAQ</a>
     <a href="#cta" class="nav-btn">Request Technical Briefing</a>
@@ -1871,7 +1893,7 @@
         <p class="orientation-body reveal-child">
           Synthetic-free performance. No blends. No synthetic coatings. No functional finishes. Performance from the fibre's own structure.
         </p>
-        <a href="#problem" class="orientation-cue reveal-child" aria-label="Scroll to material proposition">The material &#8595;</a>
+        <a href="#lyten-intro" class="orientation-cue reveal-child" aria-label="Scroll to LYTEN, the material">The material &#8595;</a>
       </div>
       <div class="orientation-panel orientation-panel--light reveal" role="region" aria-label="Unbroken Traceability">
         <span class="orientation-label reveal-child" style="transition-delay: 200ms;">Unbroken Traceability</span>
@@ -2354,18 +2376,21 @@
           ISO validation programme in progress. Performance data will be appended upon completion.
         </p>
         <div class="reveal-child">
-          <a class="cta-btn"
-             target="_blank" 
-             rel="noopener noreferrer"
-             href="https://greenfieldgroup.eu/monoterra/contact/cta">
+          <!-- Opens a pre-filled draft in the visitor's own email client; no form, no data stored on the site -->
+          <a class="cta-btn" href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ARole%20%2F%20title%3A%20%5B%20%5D%0D%0ACompany%20%2F%20brand%3A%20%5B%20%5D%0D%0ACountry%3A%20%5B%20%5D%0D%0AProduct%20categories%20%28e.g.%20mid-layer%2C%20outerwear%2C%20knitwear%29%3A%20%5B%20%5D%0D%0AMain%20interest%20%28LYTEN%E2%84%A2%20%2F%20primary%20data%20and%20reporting%20%2F%20material%20development%29%3A%20%5B%20%5D%0D%0AIndicative%20annual%20volume%20%28metres%20or%20kg%29%3A%20%5B%20%5D%0D%0ATarget%20season%20or%20timeline%3A%20%5B%20%5D%0D%0APreferred%20format%20%28video%20call%20%2F%20in%20person%20%2F%20written%20brief%29%3A%20%5B%20%5D%0D%0AAnything%20else%20we%20should%20know%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A">
             Request Technical Briefing
           </a>
+          <p class="cta-alt">
+            Opens a draft in your email client. Prefer webmail? Write to
+            <a href="mailto:info@monoterra.eu">info@monoterra.eu</a>
+            <button type="button" class="cta-copy" data-copy="info@monoterra.eu" aria-label="Copy email address">Copy</button>
+          </p>
         </div>
 
         <div class="cta-footer reveal-child">
           <p>MONOTERRA AB &middot; Stockholm, Sweden</p>
           <p class="disclaimer-text">MONO•TERRA™ (MONOTERRA AB) supplies B2B textile materials with primary data to support compliance modelling; we do not provide or guarantee consumer-facing marketing claims.</p>
-          <p style="opacity: 0.45;">&copy; 2026 MONOTERRA AB &middot; Organisationsnummer: 559572-5259 &middot; All rights reserved &middot; <a href="https://greenfieldgroup.eu/mt-privacy-policy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
+          <p style="opacity: 0.45;">&copy; 2026 MONOTERRA AB &middot; Organisationsnummer: 559572-5259 &middot; All rights reserved &middot; <a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
         </div>
       </div>
     </section>
@@ -2383,7 +2408,7 @@
   <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
     <p class="cookie-text">
       This site uses essential cookies to ensure functionality. No tracking or advertising cookies are used.
-      <a href="https://greenfieldgroup.eu/mt-privacy-policy" target="_blank" rel="noopener noreferrer">Privacy policy</a>.
+      <a href="privacy.html">Privacy policy</a>.
     </p>
     <div class="cookie-actions">
       <button class="cookie-btn cookie-btn--accept" id="cookieAccept">Accept</button>
@@ -2589,6 +2614,24 @@
 
       acceptBtn.addEventListener('click', function () { dismiss('accepted'); });
       declineBtn.addEventListener('click', function () { dismiss('declined'); });
+    }());
+
+    // ── CTA: copy email address (for visitors without a default mail app) ──
+    (function () {
+      document.querySelectorAll('.cta-copy[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy');
+          function done() {
+            btn.textContent = 'Copied';
+            setTimeout(function () { btn.textContent = 'Copy'; }, 2000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, function () { window.prompt('Copy the address:', text); });
+          } else {
+            window.prompt('Copy the address:', text);
+          }
+        });
+      });
     }());
 
     // ── DATA STORY: scrollytelling visual swap ──
