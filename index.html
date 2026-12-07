@@ -56,7 +56,11 @@
   <style>
     :root {
       --sepia-black: #0F0F0E;
-      --muted-clay: #8D4E2F;
+      /* Accent: indigo ink (textile dye heritage, lab precision). Was terracotta #8D4E2F. */
+      --accent: #2F4A6D;          /* 8.7:1 on warm-off-white */
+      --accent-hover: #3D5F8A;
+      --accent-rgb: 47, 74, 109;
+      --accent-light: #9DB2CC;    /* for accent text on dark backgrounds, 8.8:1 on sepia-black */
       --warm-accent: #D4C9B9;
       --warm-off-white: #FAFAF8;
       --charcoal: #1A1A1A;
@@ -83,8 +87,9 @@
 
     /* ── FOCUS STATES ── */
     :focus-visible {
-      outline: 2px solid var(--muted-clay);
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
+      box-shadow: 0 0 0 5px var(--accent-light); /* keeps focus visible on dark sections */
     }
     :focus:not(:focus-visible) {
       outline: none;
@@ -96,7 +101,7 @@
       top: -100%;
       left: 16px;
       z-index: 100;
-      background: var(--muted-clay);
+      background: var(--accent);
       color: var(--warm-off-white);
       padding: 12px 24px;
       font-family: var(--font-mono);
@@ -208,7 +213,7 @@
     .geo-rule {
       width: 80px;
       height: 1px;
-      background: var(--muted-clay);
+      background: var(--accent);
       opacity: 0.5;
       margin-bottom: 32px;
     }
@@ -218,7 +223,7 @@
     .material-rule {
       width: 80px;
       height: 1px;
-      background: var(--muted-clay);
+      background: var(--accent);
       opacity: 0.5;
       margin-bottom: 32px;
     }
@@ -228,7 +233,7 @@
       position: absolute;
       width: 1px;
       height: 200%;
-      background: linear-gradient(to bottom, transparent, rgba(141, 78, 47, 0.15), transparent);
+      background: linear-gradient(to bottom, transparent, rgba(var(--accent-rgb), 0.15), transparent);
       transform: rotate(-25deg);
       pointer-events: none;
       z-index: 1;
@@ -305,7 +310,7 @@
     }
 
     .nav-btn:hover {
-      background: var(--muted-clay);
+      background: var(--accent);
       color: var(--warm-off-white);
     }
 
@@ -391,16 +396,16 @@
       transition: color 0.2s;
     }
     .mobile-drawer a:hover {
-      color: var(--muted-clay);
+      color: var(--accent-light);
     }
     .mobile-drawer .nav-btn {
       margin-top: 16px;
-      background: var(--muted-clay);
+      background: var(--accent);
       color: var(--warm-off-white);
       padding: 16px 40px;
     }
     .mobile-drawer .nav-btn:hover {
-      background: #A05A38;
+      background: var(--accent-hover);
     }
 
     /* ══════════════════════════════════
@@ -603,18 +608,15 @@
     /* ══════════════════════════════════
        SECTION 3 — CIRCULARITY IMPACT
     ══════════════════════════════════ */
+    /* Same ground as the LYTEN intro and material sections, so it reads as part of LYTEN */
     #circularity {
-      background:
-        radial-gradient(ellipse at 20% 50%, rgba(141, 78, 47, 0.06) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 50%, rgba(212, 201, 185, 0.04) 0%, transparent 50%),
-        var(--charcoal);
-      padding: 180px 64px;
+      background: var(--sepia-black);
+      padding: 40px 64px 140px 80px;
       text-align: left;
-      border-top: 1px solid rgba(255,255,255,0.05);
-      border-bottom: 1px solid rgba(255,255,255,0.05);
       position: relative;
       overflow: hidden;
     }
+    #circularity .lyten-intro-label { margin-bottom: 32px; }
 
     .circularity-line1 {
       font-family: var(--font-sans);
@@ -824,7 +826,7 @@
       text-align: center;
       padding: 180px 64px; /* generous negative space */
       background: 
-        radial-gradient(ellipse at 50% 50%, rgba(141, 78, 47, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(var(--accent-rgb), 0.08) 0%, transparent 50%),
         var(--sepia-black);
       position: relative;
     }
@@ -868,7 +870,7 @@
 
     .orientation-panel--dark {
       background: var(--sepia-black);
-      border-right: 1px solid rgba(141, 78, 47, 0.2); /* muted-clay at 20% */
+      border-right: 1px solid rgba(var(--accent-rgb), 0.2); /* accent at 20% */
     }
 
     .orientation-panel--light {
@@ -923,7 +925,7 @@
     }
 
     .orientation-panel--light .orientation-cue {
-      color: var(--muted-clay);
+      color: var(--accent);
     }
 
     /* ══════════════════════════════════
@@ -971,7 +973,7 @@
     ══════════════════════════════════ */
     #data-story {
       background:
-        radial-gradient(ellipse at 80% 10%, rgba(141, 78, 47, 0.04) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 10%, rgba(var(--accent-rgb), 0.04) 0%, transparent 50%),
         radial-gradient(ellipse at 10% 90%, rgba(212, 201, 185, 0.06) 0%, transparent 40%),
         var(--warm-off-white);
       position: relative;
@@ -1007,7 +1009,7 @@
     .ds-eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--muted-clay);
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.14em;
       display: block;
@@ -1091,7 +1093,7 @@
       transition: background 0.3s ease;
     }
     .ds-step.ds-step--active { color: var(--sepia-black); }
-    .ds-step.ds-step--active::before { background: var(--muted-clay); }
+    .ds-step.ds-step--active::before { background: var(--accent); }
     .ds-prov-visual {
       background: var(--sepia-black);
       border-radius: 8px;
@@ -1121,12 +1123,12 @@
       font-family: var(--font-mono);
       font-weight: 400;
       font-size: 10px;
-      color: var(--muted-clay);
+      color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.12em;
       padding: 16px 0;
       text-align: left;
-      border-bottom: 1.5px solid rgba(141, 78, 47, 0.6);
+      border-bottom: 1.5px solid rgba(var(--accent-rgb), 0.6);
     }
     .reg-table thead th + th { padding-left: 24px; }
 
@@ -1277,7 +1279,7 @@
       grid-row: 1;
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--muted-clay);
+      color: var(--accent);
       letter-spacing: 0.14em;
       text-transform: uppercase;
       display: block;
@@ -1297,7 +1299,7 @@
       grid-column: 2;
       grid-row: 1 / -1;
       align-self: center;
-      color: var(--muted-clay);
+      color: var(--accent);
       transition: transform 300ms cubic-bezier(0.19, 1, 0.22, 1);
     }
     .exec-trigger[aria-expanded="true"] .exec-icon {
@@ -1332,7 +1334,7 @@
     ══════════════════════════════════ */
     #cta {
       background: 
-        radial-gradient(ellipse at 0% 100%, rgba(141, 78, 47, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 0% 100%, rgba(var(--accent-rgb), 0.1) 0%, transparent 50%),
         var(--sepia-black);
       padding: 160px 64px 140px 80px;
       position: relative;
@@ -1369,7 +1371,7 @@
 
     .cta-btn {
       display: inline-block;
-      background: var(--muted-clay);
+      background: var(--accent);
       color: var(--warm-off-white);
       font-family: var(--font-sans);
       font-weight: 700;
@@ -1383,7 +1385,7 @@
       text-decoration: none;
       transition: background 200ms, transform 200ms;
     }
-    .cta-btn:hover { background: #A05A38; transform: translateY(-1px); }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .cta-btn:active { transform: translateY(0); }
 
     .cta-footer {
@@ -1431,8 +1433,8 @@
       transform: translateY(0);
     }
     .back-to-top:hover {
-      background: var(--muted-clay);
-      border-color: var(--muted-clay);
+      background: var(--accent);
+      border-color: var(--accent);
       color: var(--warm-off-white);
     }
 
@@ -1511,11 +1513,11 @@
       transition: background 0.2s, color 0.2s;
     }
     .cookie-btn--accept {
-      background: var(--muted-clay);
+      background: var(--accent);
       color: var(--warm-off-white);
     }
     .cookie-btn--accept:hover {
-      background: #A05A38;
+      background: var(--accent-hover);
     }
     .cookie-btn--decline {
       background: transparent;
@@ -1708,7 +1710,7 @@
       /* Orientation device mobile */
       .orientation-device { flex-direction: column; }
       .orientation-panel { padding: 48px 32px; }
-      .orientation-panel--dark { border-right: none; border-bottom: 1px solid rgba(141, 78, 47, 0.2); }
+      .orientation-panel--dark { border-right: none; border-bottom: 1px solid rgba(var(--accent-rgb), 0.2); }
       .orientation-body { font-size: 15px; }
 
       /* Transition pivot mobile */
@@ -1728,7 +1730,7 @@
       .problem-body { padding-right: 0; padding-top: 0; }
       .data-cards { padding-left: 0; margin-left: 0; }
 
-      #circularity { padding: 80px 32px; }
+      #circularity { padding: 24px 32px 80px; }
       .circularity-line1 { font-size: clamp(26px, 4vw, 36px); }
       .circularity-line2 { font-size: clamp(22px, 3vw, 30px); }
 
@@ -1966,8 +1968,9 @@
     <!-- ══════════════════════════════════════════
          SECTION 3B — LYTEN CIRCULARITY
     ══════════════════════════════════════════ -->
-    <section id="circularity" aria-labelledby="circularity-headline">
+    <section id="circularity" class="grain-texture" aria-labelledby="circularity-headline">
       <div class="reveal">
+        <span class="lyten-intro-label reveal-child">LYTEN&#8482; &middot; End of life</span>
         <h2 id="circularity-headline" style="margin:0;">
           <span class="circularity-line1 reveal-child" id="circLine1">Circular by Design.</span>
           <span class="circularity-line2 reveal-child" id="circLine2">Not by <span id="disassembleWord">Disassembly.</span></span>
