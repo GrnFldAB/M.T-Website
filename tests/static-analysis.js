@@ -102,7 +102,7 @@ if (jsonLdMatch) {
     assert(typeof schema.url === 'string', 'Organization url present');
     assert(schema.address && schema.address['@type'] === 'PostalAddress', 'Address PostalAddress present');
     assert(schema.brand && schema.brand['@type'] === 'Brand', 'Brand object present');
-    assert(schema.brand && schema.brand.name === 'LYTEN™', 'Brand name is LYTEN™');
+    assert(schema.brand && schema.brand.name === 'MONO•TERRA™', 'Brand name is MONO•TERRA™');
   }
 }
 
@@ -125,7 +125,7 @@ assert(html.includes('aria-label="Toggle navigation menu"'), 'Hamburger has desc
 assert(html.includes('role="dialog"'), 'Mobile drawer has role=dialog');
 
 // Section landmarks: all major sections should have aria-labelledby or aria-label
-const sectionIds = ['hero', 'problem', 'circularity', 'lyten-intro', 'material', 'data-story', 'execution', 'cta'];
+const sectionIds = ['hero', 'problem', 'circularity', 'merino-walk', 'material', 'data-story', 'execution', 'cta'];
 sectionIds.forEach(id => {
   const sectionRegex = new RegExp(`id="${id}"[^>]*(aria-label|aria-labelledby)`);
   assert(sectionRegex.test(html), `Section #${id} has ARIA label`);
@@ -298,17 +298,17 @@ assert(ctaHref && ctaHref[1] && !ctaHref[1].includes('#'), 'CTA button href is a
 section('10. CONTENT COMPLETENESS');
 
 // Key brand terms present
-['MONO•TERRA', 'LYTEN™', 'MONOTERRA AB', '559572-5259', 'Victoria, AU', 'natural-fibre textile lab', 'Quiet Performance. Unbroken Traceability.'].forEach(term => {
+['MONO•TERRA', 'Merino-Walk', 'MONOTERRA AB', '559572-5259', 'Victoria, AU', 'natural-fibre textile lab', 'Quiet Performance. Unbroken Traceability.'].forEach(term => {
   assert(html.includes(term), `Brand term "${term}" present in copy`);
 });
 
-// Spec values (LYTEN spec tiles + hero terminal)
+// Spec values (Merino-Walk spec tiles + hero terminal)
 ['Milled', '100% Merino', 'Mechanical', 'Single-estate', 'RWS'].forEach(val => {
   assert(html.includes(val), `Spec value "${val}" present`);
 });
 
 // Retired copy stays out
-['Biella', '98.7%', 'gsm', 'Natural intelligence', 'Tier 4', 'Natural Engineering', 'ingredient brand', 'Fibre Engineering', 'Grower Partners', 'biosphere', 'compliance infrastructure', 'PEF standards'].forEach(val => {
+['Biella', '98.7%', 'gsm', 'Natural intelligence', 'Tier 4', 'Natural Engineering', 'ingredient brand', 'Fibre Engineering', 'Grower Partners', 'biosphere', 'compliance infrastructure', 'PEF standards', 'LYTEN', '7th generation'].forEach(val => {
   assert(!html.includes(val), `Retired copy "${val}" absent`);
 });
 
