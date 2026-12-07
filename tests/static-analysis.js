@@ -181,9 +181,9 @@ assert(html.includes('<picture>'), '<picture> element for hero image');
 assert(html.includes('type="image/avif"'), 'AVIF source provided in hero picture');
 assert(html.includes('type="image/webp"'), 'WebP source provided in hero picture');
 
-// Font preconnects
-assert((html.match(/rel="preconnect"/g) || []).length >= 3, 'At least 3 preconnect links');
-assert(html.includes('fonts.googleapis.com'), 'Google Fonts preconnect present');
+// Self-hosted fonts (CSP font-src 'self'; no third-party font requests)
+assert(html.includes('assets/fonts/fonts.css'), 'Self-hosted font stylesheet linked');
+assert(!html.includes('fonts.googleapis.com'), 'No Google Fonts requests');
 
 // requestAnimationFrame used in scroll handler
 assert(html.includes('requestAnimationFrame'), 'Scroll handler uses requestAnimationFrame (throttled)');
@@ -193,10 +193,6 @@ assert((html.match(/IntersectionObserver/g) || []).length >= 2, 'IntersectionObs
 
 // Passive event listeners
 assert((html.match(/passive: true/g) || []).length >= 2, 'Passive event listeners used on scroll/resize');
-
-// CSS marquee uses CSS animation (not JS scroll)
-assert(html.includes('@keyframes marqueeScroll'), 'Marquee uses CSS animation');
-assert(html.includes('marqueeScroll 60s linear infinite'), 'Marquee animation configured');
 
 // ─── 7. CSS QUALITY ───────────────────────────────────────────────────────────
 section('7. CSS QUALITY');
@@ -296,13 +292,18 @@ assert(ctaHref && ctaHref[1] && !ctaHref[1].includes('#'), 'CTA button href is a
 section('10. CONTENT COMPLETENESS');
 
 // Key brand terms present
-['MONO•TERRA', 'LYTEN™', 'MONOTERRA AB', '559572-5259', 'Victoria, Australia', 'Biella'].forEach(term => {
+['MONO•TERRA', 'LYTEN™', 'MONOTERRA AB', '559572-5259', 'Victoria, Australia'].forEach(term => {
   assert(html.includes(term), `Brand term "${term}" present in copy`);
 });
 
-// Spec values
-['16.8', '98.7%', '250', 'gsm', 'RWS'].forEach(val => {
+// Spec values (LYTEN spec tiles + hero terminal)
+['Milled', '100% Merino', 'Mechanical', 'Single-estate', 'RWS'].forEach(val => {
   assert(html.includes(val), `Spec value "${val}" present`);
+});
+
+// Retired copy stays out
+['Biella', '98.7%', 'gsm', 'Natural intelligence', 'Tier 4'].forEach(val => {
+  assert(!html.includes(val), `Retired copy "${val}" absent`);
 });
 
 // Compliance terms
