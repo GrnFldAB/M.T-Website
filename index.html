@@ -366,7 +366,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 55;
+      z-index: 49; /* below .global-nav (50) so the close button stays tappable */
       background: var(--sepia-black);
       flex-direction: column;
       align-items: center;
@@ -987,8 +987,15 @@
     .ds-narrative {
       position: relative;
     }
+    /* Grid children may shrink below their content width (prevents mobile overflow) */
+    .ds-narrative, .ds-visual-panel { min-width: 0; }
     .ds-segment {
       padding-bottom: 80px;
+    }
+    /* Each visual gets at least one panel-height of reading time,
+       so the last diagram stays in view instead of flashing past. */
+    .ds-segment + .ds-segment {
+      min-height: calc(100vh - 160px);
     }
     .ds-segment:last-child { padding-bottom: 0; }
     .ds-segment-rule {
@@ -1025,29 +1032,66 @@
     }
     .ds-body + .ds-body { margin-top: 16px; }
     /* ── Right: sticky visual panel ── */
+    /* Sticks below the fixed nav and fills the rest of the viewport */
     .ds-visual-panel {
       position: sticky;
-      top: 10vh;
-      height: 80vh;
+      top: 112px;
+      height: calc(100vh - 152px);
       display: flex;
       align-items: center;
       justify-content: center;
     }
     .ds-visual-slide {
       position: absolute;
-      inset: 0;
+      inset: 0 0 40px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       opacity: 0;
-      transition: opacity 0.5s ease;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
     .ds-visual-slide.ds-active {
       opacity: 1;
+      transform: none;
       pointer-events: auto;
     }
+    /* Let each visual use the column width instead of shrinking to 300px */
+    .ds-visual-slide > .svg-lazy-container,
+    .ds-visual-slide > .mac-window,
+    .ds-visual-slide > .ds-prov-visual {
+      width: 100%;
+      max-width: 560px;
+    }
+    .ds-visual-slide .mt-schematic-svg {
+      max-height: calc(100vh - 240px);
+    }
+    /* Step indicator: which of the three visuals is showing */
+    .ds-steps {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 20px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--mid-grey);
+    }
+    .ds-step { position: relative; padding-top: 10px; transition: color 0.3s ease; }
+    .ds-step::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1.5px;
+      background: rgba(0,0,0,0.12);
+      transition: background 0.3s ease;
+    }
+    .ds-step.ds-step--active { color: var(--sepia-black); }
+    .ds-step.ds-step--active::before { background: var(--muted-clay); }
     .ds-prov-visual {
       background: var(--sepia-black);
       border-radius: 8px;
@@ -1705,9 +1749,10 @@
 
       #data-story { padding: 80px 24px 60px; }
       .ds-scroll-wrap { grid-template-columns: 1fr; gap: 40px; }
-      .ds-visual-panel { position: relative; top: auto; height: auto; }
-      .ds-visual-slide { position: relative; opacity: 1; pointer-events: auto; }
-      .ds-visual-slide:not(.ds-active) { display: none; }
+      .ds-visual-panel { position: relative; top: auto; height: auto; flex-direction: column; gap: 48px; }
+      .ds-visual-slide { position: relative; inset: auto; opacity: 1; transform: none; pointer-events: auto; width: 100%; }
+      .ds-segment + .ds-segment { min-height: 0; }
+      .ds-steps { display: none; }
       .ds-headline { font-size: 24px; }
       .mac-window { max-width: 100%; }
       .reg-table thead th, .reg-table tbody td { font-size: 13px; }
@@ -1748,7 +1793,7 @@
         <span class="nav-lang-item nav-lang-soon" title="Bientôt disponible">FR</span>
         <span class="nav-lang-item nav-lang-soon" title="Disponibile a breve">IT</span>
       </div>
-      <a href="#cta" class="nav-btn">REQUEST BRIEF</a>
+      <a href="#cta" class="nav-btn">REQUEST TECHNICAL BRIEFING</a>
     </div>
     <button class="hamburger-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
       <span></span>
@@ -1768,7 +1813,7 @@
       <span class="nav-lang-item nav-lang-soon" title="Bientôt disponible">FR</span>
       <span class="nav-lang-item nav-lang-soon" title="Disponibile a breve">IT</span>
     </div>
-    <a href="#cta" class="nav-btn">Request Brief</a>
+    <a href="#cta" class="nav-btn">Request Technical Briefing</a>
   </div>
 
   <main>
@@ -2107,6 +2152,11 @@
         </div>
         <!-- RIGHT: sticky visual panel -->
         <div class="ds-visual-panel">
+          <div class="ds-steps" aria-hidden="true">
+            <span class="ds-step ds-step--active" data-ds-step="schematic">01 PROOF</span>
+            <span class="ds-step" data-ds-step="json">02 RECORD</span>
+            <span class="ds-step" data-ds-step="dpp">03 PASSPORT</span>
+          </div>
           <!-- Slide 1: Schematic -->
           <div class="ds-visual-slide ds-active" data-ds-slide="schematic">
             <div class="svg-lazy-container" data-lazy-svg>
@@ -2301,7 +2351,7 @@
     <section id="cta" aria-labelledby="cta-headline" class="grain-texture">
       <div class="reveal">
         <div class="geo-rule geo-rule--wide reveal-child" aria-hidden="true"></div>
-        <h2 class="cta-headline reveal-child" id="cta-headline">Request a Technical Brief.</h2>
+        <h2 class="cta-headline reveal-child" id="cta-headline">Request a Technical Briefing.</h2>
         <p class="cta-subline reveal-child">
           Get in touch to discuss the LYTEN™ fibre specification, processing methodology, provenance chain, and compliance protocol.
         </p>
@@ -2313,7 +2363,7 @@
              target="_blank" 
              rel="noopener noreferrer"
              href="https://greenfieldgroup.eu/monoterra/contact/cta">
-            Request Technical Brief
+            Request Technical Briefing
           </a>
         </div>
 
@@ -2555,10 +2605,12 @@
       var slideMap = {};
       slides.forEach(function (s) { slideMap[s.dataset.dsSlide] = s; });
       var current = 'schematic';
+      var steps = document.querySelectorAll('.ds-step[data-ds-step]');
       function activate(name) {
         if (name === current) return;
         slides.forEach(function (s) { s.classList.remove('ds-active'); });
         if (slideMap[name]) slideMap[name].classList.add('ds-active');
+        steps.forEach(function (st) { st.classList.toggle('ds-step--active', st.dataset.dsStep === name); });
         current = name;
       }
       var ticking = false;
@@ -2567,7 +2619,7 @@
         ticking = true;
         requestAnimationFrame(function () {
           var vh = window.innerHeight;
-          var trigger = vh * 0.45;
+          var trigger = vh * 0.5;
           var active = 'schematic';
           segments.forEach(function (seg) {
             var rect = seg.getBoundingClientRect();
