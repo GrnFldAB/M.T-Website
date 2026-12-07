@@ -292,7 +292,7 @@ assert(ctaHref && ctaHref[1] && !ctaHref[1].includes('#'), 'CTA button href is a
 section('10. CONTENT COMPLETENESS');
 
 // Key brand terms present
-['MONO•TERRA', 'LYTEN™', 'MONOTERRA AB', '559572-5259', 'Victoria, Australia'].forEach(term => {
+['MONO•TERRA', 'LYTEN™', 'MONOTERRA AB', '559572-5259', 'Victoria, AU', 'natural-fibre textile lab', 'Fibre Engineering'].forEach(term => {
   assert(html.includes(term), `Brand term "${term}" present in copy`);
 });
 
@@ -302,7 +302,7 @@ section('10. CONTENT COMPLETENESS');
 });
 
 // Retired copy stays out
-['Biella', '98.7%', 'gsm', 'Natural intelligence', 'Tier 4'].forEach(val => {
+['Biella', '98.7%', 'gsm', 'Natural intelligence', 'Tier 4', 'Natural Engineering', 'ingredient brand'].forEach(val => {
   assert(!html.includes(val), `Retired copy "${val}" absent`);
 });
 
