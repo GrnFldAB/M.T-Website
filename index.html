@@ -21,7 +21,8 @@
   <meta property="og:description" content="MONO•TERRA™ is a natural-fibre textile lab supplying European apparel brands with synthetic-free materials and primary environmental data. LYTEN™ is our quiet performance fabric. Formed, not treated.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://monoterra.eu/">
-  <meta property="og:image" content="https://images.squarespace-cdn.com/content/692ef9367a342e5167c274e7/106e138b-f5c6-4188-82bc-45f7cf6984a7/Hero+landing+image.png?content-type=image%2Fpng">
+  <meta property="og:image" content="https://monoterra.eu/assets/images/og-image.jpg">
+  <meta property="og:image:alt" content="MONO•TERRA™ topographic contour texture">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="MONO•TERRA™">
@@ -30,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MONO•TERRA™ | Fibre Engineering. Unbroken Traceability.">
   <meta name="twitter:description" content="MONO•TERRA™ is a natural-fibre textile lab supplying European apparel brands with synthetic-free materials and primary environmental data. LYTEN™ is our quiet performance fabric. Formed, not treated.">
-  <meta name="twitter:image" content="https://images.squarespace-cdn.com/content/692ef9367a342e5167c274e7/106e138b-f5c6-4188-82bc-45f7cf6984a7/Hero+landing+image.png?content-type=image%2Fpng">
+  <meta name="twitter:image" content="https://monoterra.eu/assets/images/og-image.jpg">
 
   <!-- JSON-LD Organization Schema -->
   <script type="application/ld+json">
@@ -1790,11 +1791,7 @@
     <div class="nav-links">
       <a href="#problem" class="nav-link">[ THE MATERIAL ]</a>
       <a href="#data-story" class="nav-link">[ THE DATA ]</a>
-      <div class="nav-lang" aria-label="Language">
-        <span class="nav-lang-item nav-lang-active">EN</span>
-        <span class="nav-lang-item nav-lang-soon" title="Bientôt disponible">FR</span>
-        <span class="nav-lang-item nav-lang-soon" title="Disponibile a breve">IT</span>
-      </div>
+      <!-- Language switcher (.nav-lang) removed until FR/IT pages exist; restore alongside their hreflang tags. -->
       <a href="#cta" class="nav-btn">REQUEST TECHNICAL BRIEFING</a>
     </div>
     <button class="hamburger-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
@@ -1810,11 +1807,6 @@
     <a href="#problem">The Material</a>
     <a href="#data-story">The Data</a>
     <a href="#execution">FAQ</a>
-    <div class="nav-lang" style="gap: 20px; border-left: none; padding-left: 0;">
-      <span class="nav-lang-item nav-lang-active">EN</span>
-      <span class="nav-lang-item nav-lang-soon" title="Bientôt disponible">FR</span>
-      <span class="nav-lang-item nav-lang-soon" title="Disponibile a breve">IT</span>
-    </div>
     <a href="#cta" class="nav-btn">Request Technical Briefing</a>
   </div>
 
@@ -1829,7 +1821,7 @@
         <picture>
           <source srcset="assets/images/_Hero landing image_CMPRSSD.avif" type="image/avif">
           <source srcset="assets/images/_Hero landing image_CMPRSSD.webp" type="image/webp">
-          <img class="hero-image" src="assets/images/Hero landing image.png" alt="MONO•TERRA™ Terrain" fetchpriority="high" decoding="async">
+          <img class="hero-image" src="assets/images/hero-landing.jpg" alt="MONO•TERRA™ Terrain" fetchpriority="high" decoding="async">
         </picture>
         <div class="hero-image-overlay"></div>
       </div>
@@ -2318,7 +2310,7 @@
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
             <div class="exec-panel">
-              <p class="exec-a">We do not rely on generic regional averages. We deliver Primary Raw Data, measured to PEF standards and verified against farm records. Full transparency on methodology ensures a defensible audit trail.</p>
+              <p class="exec-a">We do not rely on generic regional averages. We deliver primary raw data, measured to PEF standards and verified against farm records. Full transparency on methodology ensures a defensible audit trail.</p>
             </div>
           </div>
 
@@ -2372,7 +2364,7 @@
 
         <div class="cta-footer reveal-child">
           <p>MONOTERRA AB &middot; Stockholm, Sweden</p>
-          <p class="disclaimer-text">MONO•TERRA™ (MONOTERRA AB) supplies B2B textile materials with Primary Data to support compliance modelling; we do not provide or guarantee consumer-facing marketing claims.</p>
+          <p class="disclaimer-text">MONO•TERRA™ (MONOTERRA AB) supplies B2B textile materials with primary data to support compliance modelling; we do not provide or guarantee consumer-facing marketing claims.</p>
           <p style="opacity: 0.45;">&copy; 2026 MONOTERRA AB &middot; Organisationsnummer: 559572-5259 &middot; All rights reserved &middot; <a href="https://greenfieldgroup.eu/mt-privacy-policy" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
         </div>
       </div>
@@ -2428,10 +2420,9 @@
     Integrate with GitHub Actions, GitLab CI, or Vercel checks.
 
     Key optimisations to hit budget:
-    - Convert hero PNG to AVIF/WebP (currently ~800KB+ as PNG)
-    - Self-host IBM Plex fonts as woff2 subsets (~40KB vs ~120KB from Google)
-    - Inline critical CSS, defer the rest
-    - Add Cache-Control headers on Squarespace CDN assets
+    - Done: hero served as AVIF/WebP with a ~680KB JPG fallback; fonts self-hosted;
+      link-preview image self-hosted at assets/images/og-image.jpg (1200x630)
+    - Next: inline critical CSS, defer the rest
   ══════════════════════════════════════════
   -->
 
