@@ -198,7 +198,7 @@ assert((html.match(/passive: true/g) || []).length >= 2, 'Passive event listener
 section('7. CSS QUALITY');
 
 // CSS custom properties
-['--sepia-black', '--muted-clay', '--warm-accent', '--warm-off-white', '--charcoal', '--mid-grey',
+['--sepia-black', '--accent', '--warm-accent', '--warm-off-white', '--charcoal', '--mid-grey',
  '--font-sans', '--font-mono', '--font-body',
  '--text-secondary-dark', '--text-tertiary-dark', '--text-label-dark'].forEach(prop => {
   assert(html.includes(prop), `CSS custom property defined: ${prop}`);
