@@ -617,7 +617,7 @@
       position: relative;
       overflow: hidden;
     }
-    #circularity .lyten-intro-label { margin-bottom: 32px; }
+    #circularity .mw-intro-label { margin-bottom: 32px; }
 
     .circularity-line1 {
       font-family: var(--font-sans);
@@ -1571,24 +1571,24 @@
     /* ══════════════════════════════════
        SECTION 3B — MERINO-WALK INTRODUCTION
     ══════════════════════════════════ */
-    .lyten-intro {
+    .mw-intro {
       background: var(--sepia-black);
       padding: 160px 0 140px 80px;
       position: relative;
       overflow: hidden;
     }
-    .lyten-intro-grid {
+    .mw-intro-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0;
       align-items: center;
     }
-    .lyten-intro-text {
+    .mw-intro-text {
       padding-right: 64px;
       position: relative;
       z-index: 2;
     }
-    .lyten-intro-label {
+    .mw-intro-label {
       font-family: var(--font-mono);
       font-size: 12px;
       letter-spacing: 0.2em;
@@ -1597,7 +1597,7 @@
       display: block;
       margin-bottom: 16px;
     }
-    .lyten-intro-headline {
+    .mw-intro-headline {
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: clamp(48px, 6.5vw, 96px);
@@ -1607,7 +1607,7 @@
       margin-bottom: 32px;
     }
     /* "Superfine" sits above "Merino-Walk" as a lighter first line */
-    .lyten-intro-headline-pre {
+    .mw-intro-headline-pre {
       display: block;
       font-weight: 300;
       font-size: 0.5em;
@@ -1615,7 +1615,7 @@
       line-height: 1.2;
       color: var(--warm-accent);
     }
-    .lyten-intro-descriptor {
+    .mw-intro-descriptor {
       font-family: var(--font-body);
       font-weight: 400;
       font-size: 18px;
@@ -1623,17 +1623,17 @@
       line-height: 1.7;
       max-width: 480px;
     }
-    .lyten-specs {
+    .mw-specs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 48px 40px;
       margin-top: 56px;
     }
-    .lyten-spec {
+    .mw-spec {
       padding: 24px 0;
       border-top: 1px solid rgba(212, 201, 185, 0.15);
     }
-    .lyten-spec-value {
+    .mw-spec-value {
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: 48px;
@@ -1641,20 +1641,20 @@
       line-height: 1;
     }
     /* Text-variant: sized down from the numeric 48px to a readable display weight */
-    .lyten-spec-value--text {
+    .mw-spec-value--text {
       font-size: 28px;
       letter-spacing: -0.01em;
       line-height: 1.1;
       display: block;
     }
-    .lyten-spec-unit {
+    .mw-spec-unit {
       font-family: var(--font-mono);
       font-size: 16px;
       color: var(--text-label-dark);
       letter-spacing: 0.05em;
       margin-left: 4px;
     }
-    .lyten-spec-label {
+    .mw-spec-label {
       display: block;
       font-family: var(--font-mono);
       font-size: 10px;
@@ -1725,12 +1725,12 @@
     }
 
     /* Creed coda in Merino-Walk intro */
-    .lyten-creed {
+    .mw-creed {
       margin-top: 56px;
       padding-top: 40px;
       border-top: 1px solid rgba(212, 201, 185, 0.12);
     }
-    .lyten-creed-line {
+    .mw-creed-line {
       font-family: var(--font-sans);
       font-weight: 700;
       font-size: 13px;
@@ -1740,14 +1740,14 @@
       line-height: 2.4;
     }
     /* ── Merino-Walk video frame ── */
-    .lyten-video-frame {
+    .mw-video-frame {
       position: relative;
       width: calc(100% + 40px);
       height: 100%;
       min-height: 520px;
       overflow: hidden;
     }
-    .lyten-video-frame video {
+    .mw-video-frame video {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1757,7 +1757,7 @@
       opacity: 0;
       transition: opacity 0.05s linear;
     }
-    .lyten-video-frame::before {
+    .mw-video-frame::before {
       content: '';
       position: absolute;
       top: 0;
@@ -1768,7 +1768,7 @@
       z-index: 1;
       pointer-events: none;
     }
-    .lyten-video-frame::after {
+    .mw-video-frame::after {
       content: '';
       position: absolute;
       inset: 0;
@@ -1785,10 +1785,10 @@
     @media (max-width: 1024px) {
       .ds-scroll-wrap { grid-template-columns: 1fr 1fr; gap: 48px; }
       .mt-schematic-svg { max-width: 500px; margin: 40px auto 0; }
-      .lyten-intro-grid { grid-template-columns: 1fr; gap: 48px; }
-      .lyten-intro-text { padding-right: 64px; }
-      .lyten-video-frame { width: calc(100% + 80px); min-height: 360px; margin-left: -80px; }
-      .lyten-specs { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .mw-intro-grid { grid-template-columns: 1fr; gap: 48px; }
+      .mw-intro-text { padding-right: 64px; }
+      .mw-video-frame { width: calc(100% + 80px); min-height: 360px; margin-left: -80px; }
+      .mw-specs { grid-template-columns: 1fr 1fr; gap: 32px; }
       .feature-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
     }
 
@@ -1826,13 +1826,13 @@
       .circularity-line1 { font-size: clamp(26px, 4vw, 36px); }
       .circularity-line2 { font-size: clamp(22px, 3vw, 30px); }
 
-      .lyten-intro { padding: 100px 32px; }
-      .lyten-intro-text { padding-right: 0; }
-      .lyten-intro-headline { font-size: 44px; }
-      .lyten-video-frame { width: calc(100% + 64px); margin-left: -32px; min-height: 280px; }
-      .lyten-specs { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
-      .lyten-spec-value { font-size: 36px; }
-      .lyten-spec-value--text { font-size: 22px; }
+      .mw-intro { padding: 100px 32px; }
+      .mw-intro-text { padding-right: 0; }
+      .mw-intro-headline { font-size: 44px; }
+      .mw-video-frame { width: calc(100% + 64px); margin-left: -32px; min-height: 280px; }
+      .mw-specs { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+      .mw-spec-value { font-size: 36px; }
+      .mw-spec-value--text { font-size: 22px; }
 
       #material { padding: 80px 32px; }
       .material-headline { font-size: 28px; }
@@ -1920,7 +1920,7 @@
     .disassemble-echo .disassemble-letter { display: inline-block; opacity: 0; }
 
     /* ── Small labels: 12px floor; diagram label darker ── */
-    .espr-tag, .lyten-spec-label, .data-card-label, .ds-step { font-size: 12px; }
+    .espr-tag, .mw-spec-label, .data-card-label, .ds-step { font-size: 12px; }
     .mt-schematic-svg .mt-svg-zone-label { fill: #6B6B6B; }
     .ds-step { cursor: default; }
 
@@ -2059,7 +2059,7 @@
         scroll-behavior: auto !important;
       }
       .reveal, .reveal .reveal-child, .terminal-line,
-      .philosophy-main, .lyten-video-frame video { opacity: 1 !important; transform: none !important; }
+      .philosophy-main, .mw-video-frame video { opacity: 1 !important; transform: none !important; }
       .disassemble-echo { display: none !important; }
       .transition-line { transform: none !important; }
       .scroll-indicator { animation: none !important; }
@@ -2092,7 +2092,7 @@
   <nav class="global-nav" aria-label="Primary navigation">
     <div class="nav-logo">
       <a href="#">
-        <img src="assets/images/260204 M•T™ New Logo_W.svg" alt="MONO•TERRA™ home">
+        <img src="assets/images/logo-wordmark-white.svg" alt="MONO•TERRA™ home">
       </a>
     </div>
     <div class="nav-links">
@@ -2199,36 +2199,36 @@
     <!-- ══════════════════════════════════════════
          SECTION 3 — MERINO-WALK INTRODUCTION
     ══════════════════════════════════════════ -->
-    <section id="merino-walk" class="lyten-intro grain-texture" aria-labelledby="lyten-intro-headline">
-      <div class="lyten-intro-grid">
-        <div class="lyten-intro-text reveal">
-          <span class="lyten-intro-label reveal-child">Introducing</span>
-          <h2 class="lyten-intro-headline reveal-child" id="lyten-intro-headline"><span class="lyten-intro-headline-pre">Superfine</span> Merino-Walk</h2>
-          <p class="lyten-intro-descriptor reveal-child">The first material from the lab. A designer cloth for garments meant to be worn, knitted and mechanically milled in single-estate superfine merino. Nothing added, nothing approximated.</p>
-          <div class="lyten-specs reveal-child">
-            <div class="lyten-spec">
-              <span class="lyten-spec-value lyten-spec-value--text">Milled</span>
-              <span class="lyten-spec-label">Construction</span>
+    <section id="merino-walk" class="mw-intro grain-texture" aria-labelledby="mw-intro-headline">
+      <div class="mw-intro-grid">
+        <div class="mw-intro-text reveal">
+          <span class="mw-intro-label reveal-child">Introducing</span>
+          <h2 class="mw-intro-headline reveal-child" id="mw-intro-headline"><span class="mw-intro-headline-pre">Superfine</span> Merino-Walk</h2>
+          <p class="mw-intro-descriptor reveal-child">The first material from the lab. A designer cloth for garments meant to be worn, knitted and mechanically milled in single-estate superfine merino. Nothing added, nothing approximated.</p>
+          <div class="mw-specs reveal-child">
+            <div class="mw-spec">
+              <span class="mw-spec-value mw-spec-value--text">Milled</span>
+              <span class="mw-spec-label">Construction</span>
             </div>
-            <div class="lyten-spec">
-              <span class="lyten-spec-value lyten-spec-value--text">100% Merino</span>
-              <span class="lyten-spec-label">Composition &middot; Non-superwash</span>
+            <div class="mw-spec">
+              <span class="mw-spec-value mw-spec-value--text">100% Merino</span>
+              <span class="mw-spec-label">Composition &middot; Non-superwash</span>
             </div>
-            <div class="lyten-spec">
-              <span class="lyten-spec-value lyten-spec-value--text">Mechanical</span>
-              <span class="lyten-spec-label">Finishing &middot; No synthetic coatings. No functional finishes.</span>
+            <div class="mw-spec">
+              <span class="mw-spec-value mw-spec-value--text">Mechanical</span>
+              <span class="mw-spec-label">Finishing &middot; No synthetic coatings. No functional finishes.</span>
             </div>
-            <div class="lyten-spec">
-              <span class="lyten-spec-value lyten-spec-value--text">Single-estate</span>
-              <span class="lyten-spec-label">Provenance per batch &middot; Australian merino</span>
+            <div class="mw-spec">
+              <span class="mw-spec-value mw-spec-value--text">Single-estate</span>
+              <span class="mw-spec-label">Provenance per batch &middot; Australian merino</span>
             </div>
-            <div class="lyten-spec">
-              <span class="lyten-spec-value lyten-spec-value--text">17&#xB5;m</span>
-              <span class="lyten-spec-label">Fibre diameter &middot; AWTA presale test</span>
+            <div class="mw-spec">
+              <span class="mw-spec-value mw-spec-value--text">17&#xB5;m</span>
+              <span class="mw-spec-label">Fibre diameter &middot; AWTA presale test</span>
             </div>
-            <div class="lyten-spec">
-              <span class="lyten-spec-value lyten-spec-value--text">Victoria, Australia</span>
-              <span class="lyten-spec-label">Grower Partner 001 &middot; Single estate</span>
+            <div class="mw-spec">
+              <span class="mw-spec-value mw-spec-value--text">Victoria, Australia</span>
+              <span class="mw-spec-label">Grower Partner 001 &middot; Single estate</span>
             </div>
           </div>
           <div class="mw-formats reveal-child" role="group" aria-labelledby="mw-formats-label">
@@ -2248,15 +2248,15 @@
             </div>
             <p class="mw-formats-note">Available from the second production round.</p>
           </div>
-          <div class="lyten-creed reveal-child">
-            <p class="lyten-creed-line">Formed, not treated.</p>
-            <p class="lyten-creed-line">One origin. One fibre.</p>
+          <div class="mw-creed reveal-child">
+            <p class="mw-creed-line">Formed, not treated.</p>
+            <p class="mw-creed-line">One origin. One fibre.</p>
           </div>
         </div>
-        <div class="lyten-video-frame">
-          <video id="lytenVideo" data-src="assets/video/merino-walk-macro.mp4" preload="none" loop muted playsinline aria-hidden="true"></video>
+        <div class="mw-video-frame">
+          <video id="mwVideo" data-src="assets/video/merino-walk-macro.mp4" preload="none" loop muted playsinline aria-hidden="true"></video>
           <span class="video-label">Visualisation</span>
-          <button type="button" class="video-toggle" id="videoToggle" aria-controls="lytenVideo">Pause</button>
+          <button type="button" class="video-toggle" id="videoToggle" aria-controls="mwVideo">Pause</button>
         </div>
       </div>
     </section>
@@ -2266,7 +2266,7 @@
     ══════════════════════════════════════════ -->
     <section id="circularity" class="grain-texture" aria-labelledby="circularity-headline">
       <div class="reveal">
-        <span class="lyten-intro-label reveal-child">Merino-Walk &middot; End of life</span>
+        <span class="mw-intro-label reveal-child">Merino-Walk &middot; End of life</span>
         <h2 id="circularity-headline" style="margin:0;">
           <span class="circularity-line1 reveal-child" id="circLine1">Circular by Design.</span>
           <span class="circularity-line2 reveal-child" id="circLine2">Not by <span id="disassembleWord">Disassembly.</span></span>
