@@ -483,7 +483,7 @@ var REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-mot
 
 // ── MERINO-WALK VIDEO: scroll-linked fade-in reveal ──
 (function () {
-  var video = document.getElementById('lytenVideo');
+  var video = document.getElementById('mwVideo');
   var section = document.getElementById('merino-walk');
   if (!video || !section) return;
   // Load the 2 MB video only when the section is about to come into view

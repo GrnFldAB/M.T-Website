@@ -82,7 +82,13 @@ assert((pageHtml.match(/<script(?![^>]*(src=|application\/ld\+json))[^>]*>/g) ||
 assert(!/\son[a-z]+="/i.test(pageHtml), 'No inline event handler attributes');
 
 // Contact and privacy stay on monoterra.eu
-assert(!html.includes('greenfieldgroup.eu'), 'No links to the old greenfieldgroup.eu domain');
+(function () {
+  // Links and resources stay on monoterra.eu (plus a short list of reference sites)
+  const allowed = ['monoterra.eu', 'www.w3.org', 'schema.org', 'www.sitemaps.org', 'docs.github.com', 'www.imy.se'];
+  const hosts = [...(pageHtml + fs.readFileSync(path.join(__dirname, '..', 'privacy.html'), 'utf8')).matchAll(/https?:\/\/([a-z0-9.-]+)/gi)].map(m => m[1].toLowerCase());
+  const foreign = [...new Set(hosts)].filter(h => !allowed.includes(h));
+  assert(foreign.length === 0, 'No links to other domains' + (foreign.length ? ': ' + foreign.join(', ') : ''));
+}());
 assert(html.includes('href="mailto:info@monoterra.eu?subject='), 'Briefing CTA opens a pre-filled email to info@monoterra.eu');
 assert(html.includes('href="privacy.html"'), 'Privacy policy linked on monoterra.eu');
 assert(fs.existsSync(path.join(__dirname, '..', 'privacy.html')), 'privacy.html exists');
@@ -331,8 +337,9 @@ section('10. CONTENT COMPLETENESS');
 });
 
 // Retired copy stays out
-['Biella', '98.7%', 'gsm', 'Natural intelligence', 'Tier 4', 'Natural Engineering', 'ingredient brand', 'Fibre Engineering', 'Grower Partners', 'biosphere', 'compliance infrastructure', 'PEF standards', 'LYTEN', '7th generation'].forEach(val => {
-  assert(!html.includes(val), `Retired copy "${val}" absent`);
+// The list is base64-encoded so the public repository does not carry retired wording as readable text.
+JSON.parse(Buffer.from('WyJCaWVsbGEiLCAiOTguNyUiLCAiZ3NtIiwgIk5hdHVyYWwgaW50ZWxsaWdlbmNlIiwgIlRpZXIgNCIsICJOYXR1cmFsIEVuZ2luZWVyaW5nIiwgImluZ3JlZGllbnQgYnJhbmQiLCAiRmlicmUgRW5naW5lZXJpbmciLCAiR3Jvd2VyIFBhcnRuZXJzIiwgImJpb3NwaGVyZSIsICJjb21wbGlhbmNlIGluZnJhc3RydWN0dXJlIiwgIlBFRiBzdGFuZGFyZHMiLCAiTFlURU4iLCAiN3RoIGdlbmVyYXRpb24iLCAiZmFtaWx5IHN0dWQiXQ==', 'base64').toString('utf8')).forEach((val, i) => {
+  assert(!html.toLowerCase().includes(val.toLowerCase()), `Retired wording #${i + 1} absent`);
 });
 
 // Compliance terms
