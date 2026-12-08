@@ -9,7 +9,12 @@ const fs = require('fs');
 const path = require('path');
 
 const HTML_PATH = path.join(__dirname, '..', 'index.html');
-const html = fs.readFileSync(HTML_PATH, 'utf8');
+const pageHtml = fs.readFileSync(HTML_PATH, 'utf8');
+// Page behaviour lives in assets/js/site.js (so the CSP can forbid inline scripts).
+// Checks below run against the page and its script together.
+const JS_PATH = path.join(__dirname, '..', 'assets', 'js', 'site.js');
+const siteJs = fs.existsSync(JS_PATH) ? fs.readFileSync(JS_PATH, 'utf8') : '';
+const html = pageHtml + '\n<script>\n' + siteJs + '\n</script>\n';
 
 // ─── Minimal assertion helpers ────────────────────────────────────────────────
 let passed = 0;
@@ -68,6 +73,13 @@ assert(!html.match(/<title>\s*<\/title>/), 'title is not empty');
 ['twitter:card', 'twitter:title', 'twitter:description', 'twitter:image'].forEach(name => {
   assert(html.includes(`name="${name}"`), `Twitter card tag present: ${name}`);
 });
+
+// Scripts: external file only, CSP forbids inline scripts
+assert(fs.existsSync(JS_PATH), 'Page script lives in assets/js/site.js');
+assert(pageHtml.includes('<script src="assets/js/site.js"></script>'), 'Page loads assets/js/site.js');
+assert(!/script-src[^;]*'unsafe-inline'/.test(pageHtml), "CSP script-src does not allow 'unsafe-inline'");
+assert((pageHtml.match(/<script(?![^>]*(src=|application\/ld\+json))[^>]*>/g) || []).length === 0, 'No inline executable <script> blocks in the page');
+assert(!/\son[a-z]+="/i.test(pageHtml), 'No inline event handler attributes');
 
 // Contact and privacy stay on monoterra.eu
 assert(!html.includes('greenfieldgroup.eu'), 'No links to the old greenfieldgroup.eu domain');
@@ -268,7 +280,8 @@ assert(!html.includes('mix-blend-mode: difference;\n      color: #FAFAF8;\n    }
 (function () {
   const drafts = html.match(/href="mailto:info@monoterra\.eu\?subject=[^"]+"/g) || [];
   assert(drafts.length >= 3, 'Briefing email draft is linked from the header, menu and closing section');
-  assert(drafts.every(d => (d.match(/%5B%20%5D/g) || []).length === 4), 'Briefing email asks for four fields');
+  assert(drafts.every(d => (d.match(/%5B%20%5D/g) || []).length === 5), 'Briefing email asks for five fields (incl. postal address for samples)');
+  assert(drafts.every(d => d.includes('Postal%20address%20for%20samples')), 'Briefing email asks where to send samples');
   assert(new Set(drafts).size === 1, 'Every briefing link opens the same draft');
 }());
 
