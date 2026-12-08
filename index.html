@@ -1663,6 +1663,66 @@
       margin-top: 12px;
     }
 
+    /* Formats: yarn and cloth */
+    .mw-formats {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(212, 201, 185, 0.12);
+    }
+    .mw-formats-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-label-dark);
+      margin-bottom: 16px;
+    }
+    .mw-formats-intro {
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-secondary-dark);
+      max-width: 520px;
+    }
+    .mw-formats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 32px;
+    }
+    .mw-format-num {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--accent-light);
+      margin-bottom: 10px;
+    }
+    .mw-format-name {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--warm-off-white);
+      margin-bottom: 10px;
+    }
+    .mw-format-body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text-secondary-dark);
+    }
+    .mw-formats-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--text-tertiary-dark);
+      margin-top: 28px;
+    }
+    @media (max-width: 768px) {
+      .mw-formats-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+
     /* Creed coda in Merino-Walk intro */
     .lyten-creed {
       margin-top: 56px;
@@ -1978,6 +2038,23 @@
               <span class="lyten-spec-value lyten-spec-value--text">Victoria, Australia</span>
               <span class="lyten-spec-label">Grower Partner 001 &middot; Single estate</span>
             </div>
+          </div>
+          <div class="mw-formats reveal-child" role="group" aria-labelledby="mw-formats-label">
+            <span class="mw-formats-label" id="mw-formats-label">Formats</span>
+            <p class="mw-formats-intro">Two ways to work with it. Both come from the same single-estate lot and carry the same batch record.</p>
+            <div class="mw-formats-grid">
+              <div class="mw-format">
+                <span class="mw-format-num">01</span>
+                <h3 class="mw-format-name">Yarn</h3>
+                <p class="mw-format-body">Machine-knitting yarn, spun for Superfine Merino-Walk. Knit on your own machines and mill the fabric in-house, or we can arrange the milling.</p>
+              </div>
+              <div class="mw-format">
+                <span class="mw-format-num">02</span>
+                <h3 class="mw-format-name">Cloth</h3>
+                <p class="mw-format-body">Superfine Merino-Walk, knitted and milled at full width. Ready to cut.</p>
+              </div>
+            </div>
+            <p class="mw-formats-note">Available from the second production round.</p>
           </div>
           <div class="lyten-creed reveal-child">
             <p class="lyten-creed-line">Formed, not treated.</p>
@@ -2391,6 +2468,17 @@
             </div>
           </div>
 
+          <div class="exec-item" data-exec-accordion>
+            <button class="exec-trigger" aria-expanded="false">
+              <span class="exec-num">// 07. FORMATS</span>
+              <h3 class="exec-q">Can we buy the yarn and knit it ourselves?</h3>
+              <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
+            </button>
+            <div class="exec-panel">
+              <p class="exec-a">Yes, from the second production round. The yarn is spun for machine knitting. You can mill the knitted fabric in-house, or we can arrange the milling. The batch record covers the yarn up to dispatch. The cloth is also available knitted and milled at full width.</p>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
@@ -2410,7 +2498,7 @@
         </p>
         <div class="reveal-child">
           <!-- Opens a pre-filled draft in the visitor's own email client; no form, no data stored on the site -->
-          <a class="cta-btn" href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ARole%20%2F%20title%3A%20%5B%20%5D%0D%0ACompany%20%2F%20brand%3A%20%5B%20%5D%0D%0ACountry%3A%20%5B%20%5D%0D%0AProduct%20categories%20%28e.g.%20mid-layer%2C%20outerwear%2C%20knitwear%29%3A%20%5B%20%5D%0D%0AMain%20interest%20%28Superfine%20Merino-Walk%20%2F%20primary%20data%20and%20reporting%20%2F%20material%20development%29%3A%20%5B%20%5D%0D%0AIndicative%20annual%20volume%20%28metres%20or%20kg%29%3A%20%5B%20%5D%0D%0ATarget%20season%20or%20timeline%3A%20%5B%20%5D%0D%0APreferred%20format%20%28video%20call%20%2F%20in%20person%20%2F%20written%20brief%29%3A%20%5B%20%5D%0D%0AAnything%20else%20we%20should%20know%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A">
+          <a class="cta-btn" href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ARole%20%2F%20title%3A%20%5B%20%5D%0D%0ACompany%20%2F%20brand%3A%20%5B%20%5D%0D%0ACountry%3A%20%5B%20%5D%0D%0AProduct%20categories%20%28e.g.%20mid-layer%2C%20outerwear%2C%20knitwear%29%3A%20%5B%20%5D%0D%0AMain%20interest%20%28Superfine%20Merino-Walk%20%2F%20primary%20data%20and%20reporting%20%2F%20material%20development%29%3A%20%5B%20%5D%0D%0AFormat%20%28yarn%20%2F%20cloth%20%2F%20both%29%3A%20%5B%20%5D%0D%0AIndicative%20annual%20volume%20%28metres%20or%20kg%29%3A%20%5B%20%5D%0D%0ATarget%20season%20or%20timeline%3A%20%5B%20%5D%0D%0APreferred%20format%20%28video%20call%20%2F%20in%20person%20%2F%20written%20brief%29%3A%20%5B%20%5D%0D%0AAnything%20else%20we%20should%20know%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A">
             Request Technical Briefing
           </a>
           <p class="cta-alt">
