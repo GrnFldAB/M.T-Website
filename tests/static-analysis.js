@@ -280,8 +280,8 @@ assert(!html.includes('mix-blend-mode: difference;\n      color: #FAFAF8;\n    }
 (function () {
   const drafts = html.match(/href="mailto:info@monoterra\.eu\?subject=[^"]+"/g) || [];
   assert(drafts.length >= 3, 'Briefing email draft is linked from the header, menu and closing section');
-  assert(drafts.every(d => (d.match(/%5B%20%5D/g) || []).length === 5), 'Briefing email asks for five fields (incl. postal address for samples)');
-  assert(drafts.every(d => d.includes('Postal%20address%20for%20samples')), 'Briefing email asks where to send samples');
+  assert(drafts.every(d => (d.match(/%5B%20%5D/g) || []).length === 4), 'Briefing email asks for four fields');
+  assert(drafts.every(d => !/sample/i.test(decodeURIComponent(d))), 'Briefing email does not offer samples (none ready yet)');
   assert(new Set(drafts).size === 1, 'Every briefing link opens the same draft');
 }());
 
