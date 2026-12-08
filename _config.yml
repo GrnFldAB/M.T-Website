@@ -1,0 +1,10 @@
+# GitHub Pages build settings.
+# Keep development files off the live site (monoterra.eu): they are for
+# checking the site, not for visitors.
+exclude:
+  - tests
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - node_modules
+  - README.md

@@ -1808,7 +1808,7 @@
       /* Transition pivot mobile */
       .transition-line { font-size: 20px; }
       
-      #hero { padding: 120px 32px 32px 32px; justify-content: center; }
+      #hero { padding: 120px 32px 96px 32px; justify-content: center; }
       .hero-headline { font-size: 36px; }
       .hero-descriptor { font-size: 15px; }
       .hero-subline { font-size: 15px; letter-spacing: 0.1em; }
@@ -1863,6 +1863,200 @@
       .cookie-btn { flex: 1; text-align: center; }
       .back-to-top { bottom: 24px; right: 24px; width: 40px; height: 40px; font-size: 14px; }
     }
+
+    /* ══════════════════════════════════════════════════════════════
+       DESIGN REVIEW FIXES (2026-12-08)
+       Red/blue-team review: legibility, calmer motion, phone path to the
+       briefing email, keyboard and screen-reader fixes. Kept together and
+       last in the stylesheet so these rules win over earlier ones.
+    ══════════════════════════════════════════════════════════════ */
+
+    /* ── Nav: solid from the first frame, readable over any image ── */
+    .global-nav,
+    .global-nav.scrolled {
+      mix-blend-mode: normal;
+      background: var(--sepia-black);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      padding-top: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(212, 201, 185, 0.12);
+    }
+    .global-nav :focus-visible { outline: 2px solid var(--warm-off-white); outline-offset: 3px; box-shadow: none; }
+    .nav-logo a { display: inline-block; padding: 6px 0; }
+    .nav-link { display: inline-block; padding: 15px 2px; }
+    .nav-btn { white-space: nowrap; display: inline-block; padding: 14px 22px; }
+    .nav-cta-mobile { display: none; }
+
+    /* ── Hero: darker ground behind the words; terminal on its own quiet panel ── */
+    .hero-image-overlay {
+      background:
+        linear-gradient(90deg, rgba(15, 15, 14, 0.82) 0%, rgba(15, 15, 14, 0.62) 50%, rgba(15, 15, 14, 0.35) 100%),
+        linear-gradient(to top, rgba(15, 15, 14, 0.9) 0%, transparent 45%);
+    }
+    .hero-terminal {
+      background: rgba(15, 15, 14, 0.62);
+      padding: 16px 22px;
+      border-left: 1px solid rgba(212, 201, 185, 0.25);
+    }
+    .hero-descriptor { color: var(--warm-off-white); }
+
+    /* ── Shorter, calmer entrances: everything readable within about 0.4s ── */
+    .hero-left { animation-duration: 0.5s; animation-delay: 0s; }
+    .hero-descriptor { animation-duration: 0.5s; animation-delay: 0.1s; }
+    .hero-subline { animation-duration: 0.5s; animation-delay: 0.15s; }
+    .hero-terminal { animation-duration: 0.5s; animation-delay: 0.1s; }
+    .reveal, .reveal .reveal-child { transition-duration: 350ms; }
+    .reveal.visible .reveal-child:nth-child(2) { transition-delay: 60ms; }
+    .reveal.visible .reveal-child:nth-child(3) { transition-delay: 120ms; }
+    .reveal.visible .reveal-child:nth-child(4) { transition-delay: 180ms; }
+    .reveal.visible .reveal-child:nth-child(5) { transition-delay: 240ms; }
+    .reveal.visible .reveal-child:nth-child(6) { transition-delay: 300ms; }
+    .philosophy-main { transition: opacity 0.6s ease, transform 0.6s ease, text-shadow 0.6s ease; }
+
+    /* ── "Disassembly." stays readable; only its aria-hidden echo drifts ── */
+    #disassembleWord { position: relative; display: inline-block; }
+    .disassemble-echo { position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none; }
+    .disassemble-echo .disassemble-letter { display: inline-block; opacity: 0; }
+
+    /* ── Small labels: 12px floor; diagram label darker ── */
+    .espr-tag, .lyten-spec-label, .data-card-label, .ds-step { font-size: 12px; }
+    .mt-schematic-svg .mt-svg-zone-label { fill: #6B6B6B; }
+    .ds-step { cursor: default; }
+
+    /* ── FAQ: heading wraps the button ── */
+    .exec-heading { margin: 0; font: inherit; }
+
+    /* ── Problem section: "Why this matters" toggle (phones only; open on larger screens) ── */
+    .problem-more > summary { display: none; }
+
+    /* ── Video: quiet label and a pause control ── */
+    .video-label, .video-toggle {
+      position: absolute;
+      z-index: 3;
+      bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250, 250, 248, 0.85);
+    }
+    .video-label { left: 56px; pointer-events: none; }
+    .video-toggle {
+      right: 24px;
+      background: rgba(15, 15, 14, 0.6);
+      border: 1px solid rgba(212, 201, 185, 0.35);
+      padding: 12px 16px;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .video-toggle:hover { border-color: var(--warm-accent); }
+
+    /* ── Footer: its own landmark, readable legal line, generous tap areas ── */
+    #cta { padding-bottom: 72px; background: var(--sepia-black); }
+    .site-footer {
+      position: relative;
+      background: var(--sepia-black);
+      padding: 0 64px 120px 80px;
+    }
+    .site-footer .cta-footer { margin-top: 0; color: var(--text-secondary-dark); }
+    .site-footer .legal-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; padding: 15px 0; }
+    .cta-alt a { padding: 15px 0; }
+    .cta-copy { min-height: 32px; padding: 6px 12px; }
+
+    /* ── Drawer: email address and Copy under the button ── */
+    .drawer-alt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--text-tertiary-dark);
+      text-align: center;
+      max-width: 300px;
+      line-height: 1.8;
+      margin-top: -16px;
+    }
+    .mobile-drawer .drawer-alt a { padding: 12px 0; text-transform: none; letter-spacing: 0.02em; text-decoration: underline; }
+
+    /* ── Framing notice (only shown if another site embeds this page) ── */
+    .frame-notice {
+      position: fixed; inset: auto 0 0 0; z-index: 200;
+      margin: 0; padding: 12px 16px;
+      background: var(--accent); color: var(--warm-off-white);
+      font-family: var(--font-mono); font-size: 12px; text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .global-nav, .global-nav.scrolled { padding: 10px 20px; }
+      .nav-cta-mobile {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-left: auto;
+        margin-right: 8px;
+        padding: 0 14px;
+        border: 1px solid rgba(250, 250, 248, 0.6);
+        color: var(--warm-off-white);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .hamburger-btn { min-width: 44px; min-height: 44px; }
+      .hero-image-overlay { background: rgba(15, 15, 14, 0.72); }
+      .hero-terminal { padding: 12px 16px; }
+
+      /* Material first on phones: the two-panel overview repeats the hero, so it steps aside */
+      .orientation-device { display: none; }
+
+      .problem-more > summary {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        cursor: pointer;
+        font-family: var(--font-mono);
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--warm-off-white);
+        border-bottom: 1px solid rgba(212, 201, 185, 0.4);
+        list-style: none;
+      }
+      .problem-more > summary::-webkit-details-marker { display: none; }
+      .problem-more > summary::after { content: '\00a0+'; }
+      .problem-more[open] > summary::after { content: '\00a0\2212'; }
+      .problem-more[open] > summary { margin-bottom: 32px; }
+
+      .code-block { max-height: 240px; overflow: auto; }
+      .back-to-top { display: none; }
+      .cta-btn { display: block; text-align: center; padding: 18px 16px; letter-spacing: 0.06em; }
+      .site-footer { padding: 0 32px 80px; }
+      .video-label { left: 32px; }
+    }
+
+    @media (max-height: 500px) {
+      .global-nav, .global-nav.scrolled { padding-top: 6px; padding-bottom: 6px; }
+    }
+
+    /* ── Reduced motion: a still page. Last on purpose, so it wins. ── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0s !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal, .reveal .reveal-child, .terminal-line,
+      .philosophy-main, .lyten-video-frame video { opacity: 1 !important; transform: none !important; }
+      .disassemble-echo { display: none !important; }
+      .transition-line { transform: none !important; }
+      .scroll-indicator { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1871,26 +2065,44 @@
   <a href="#hero" class="skip-link">Skip to content</a>
 
   <!-- ══════════════════════════════════════════
+       COOKIE CONSENT (GDPR)
+  ══════════════════════════════════════════ -->
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
+    <p class="cookie-text">
+      This site uses essential cookies to ensure functionality. No tracking or advertising cookies are used.
+      <a href="privacy.html">Privacy policy</a>.
+    </p>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-btn--accept" id="cookieAccept">Accept</button>
+      <button class="cookie-btn cookie-btn--decline" id="cookieDecline">Decline</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
        GLOBAL NAVIGATION
   ══════════════════════════════════════════ -->
-  <nav class="global-nav reveal" aria-label="Primary navigation">
+  <header class="site-header">
+  <nav class="global-nav" aria-label="Primary navigation">
     <div class="nav-logo">
       <a href="#">
         <img src="assets/images/260204 M•T™ New Logo_W.svg" alt="MONO•TERRA™ home">
       </a>
     </div>
     <div class="nav-links">
-      <a href="#merino-walk" class="nav-link">[ THE MATERIAL ]</a>
-      <a href="#data-story" class="nav-link">[ THE DATA ]</a>
+      <a href="#merino-walk" class="nav-link"><span aria-hidden="true">[ </span>The Material<span aria-hidden="true"> ]</span></a>
+      <a href="#data-story" class="nav-link"><span aria-hidden="true">[ </span>The Data<span aria-hidden="true"> ]</span></a>
+      <a href="#execution" class="nav-link"><span aria-hidden="true">[ </span>FAQ<span aria-hidden="true"> ]</span></a>
       <!-- Language switcher (.nav-lang) removed until FR/IT pages exist; restore alongside their hreflang tags. -->
-      <a href="#cta" class="nav-btn">REQUEST TECHNICAL BRIEFING</a>
+      <a href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ACompany%3A%20%5B%20%5D%0D%0AFormat%20%28yarn%20%2F%20cloth%20%2F%20both%29%3A%20%5B%20%5D%0D%0AVolume%20and%20timing%20%28optional%29%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A" class="nav-btn">Request Technical Briefing</a>
     </div>
-    <button class="hamburger-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+    <a class="nav-cta-mobile" href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ACompany%3A%20%5B%20%5D%0D%0AFormat%20%28yarn%20%2F%20cloth%20%2F%20both%29%3A%20%5B%20%5D%0D%0AVolume%20and%20timing%20%28optional%29%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A">Request briefing</a>
+    <button class="hamburger-btn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open menu">
       <span></span>
       <span></span>
       <span></span>
     </button>
   </nav>
+  </header>
 
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-label="Navigation menu">
@@ -1898,7 +2110,8 @@
     <a href="#merino-walk">The Material</a>
     <a href="#data-story">The Data</a>
     <a href="#execution">FAQ</a>
-    <a href="#cta" class="nav-btn">Request Technical Briefing</a>
+    <a href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ACompany%3A%20%5B%20%5D%0D%0AFormat%20%28yarn%20%2F%20cloth%20%2F%20both%29%3A%20%5B%20%5D%0D%0AVolume%20and%20timing%20%28optional%29%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A" class="nav-btn">Request Technical Briefing</a>
+    <p class="drawer-alt">Opens a draft in your email client. Or write to <a href="mailto:info@monoterra.eu">info@monoterra.eu</a> <button type="button" class="cta-copy" data-copy="info@monoterra.eu">Copy</button></p>
   </div>
 
   <main>
@@ -1965,43 +2178,14 @@
         <p class="orientation-body reveal-child">
           Natural fibres only. No synthetic fibres, no synthetic coatings, no functional finishes. Formed mechanically, for garments that sit between fashion and performance.
         </p>
-        <a href="#merino-walk" class="orientation-cue reveal-child" aria-label="Scroll to Superfine Merino-Walk, the material">The material &#8595;</a>
+        <a href="#merino-walk" class="orientation-cue reveal-child">The material <span aria-hidden="true">&#8595;</span></a>
       </div>
       <div class="orientation-panel orientation-panel--light reveal" role="region" aria-label="Unbroken Traceability">
         <span class="orientation-label reveal-child" style="transition-delay: 200ms;">Unbroken Traceability</span>
         <p class="orientation-body reveal-child" style="transition-delay: 200ms;">
           Every batch arrives with its own record: the fibre's origin and test results, and each step it took to reach you. One chain of custody, structured for your reporting.
         </p>
-        <a href="#data-story" class="orientation-cue reveal-child" style="transition-delay: 200ms;" aria-label="Scroll to data proposition">The data &#8595;</a>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════════
-         SECTION 2 — THE PROBLEM
-    ══════════════════════════════════════════ -->
-    <section id="problem" aria-labelledby="problem-headline" class="grain-texture">
-      <div class="reveal">
-        <div class="geo-rule reveal-child" aria-hidden="true"></div>
-        <h2 class="problem-headline reveal-child" id="problem-headline">Every Alternative Involves a Compromise.</h2>
-        <div class="problem-grid reveal-child">
-          <p class="problem-body">
-            Between fashion and performance, the usual way to ask more of a natural fibre has been to add a synthetic one. Wool with polyester. Natural fibres with elastane. Natural-fibre fabrics under synthetic coatings. Each addition solves one problem and leaves another: mixed-fibre recycling, synthetic microfibre release, or a chemical production burden.
-          </p>
-          <div class="data-cards">
-            <article class="data-card">
-              <span class="data-card-label">Microplastic Pathway</span>
-              <p class="data-card-statement">A natural-synthetic blend sheds synthetic microfibres every wash cycle. Recycling the input fibre does not change the shedding behaviour.</p>
-            </article>
-            <article class="data-card">
-              <span class="data-card-label">Blend Complexity</span>
-              <p class="data-card-statement">A bi-component natural-synthetic fabric cannot be recycled as a single clean stream. Fibre separation at scale remains an unresolved infrastructure problem.</p>
-            </article>
-            <article class="data-card">
-              <span class="data-card-label">Chemistry Burden</span>
-              <p class="data-card-statement">Chlorine-based anti-felt treatment leaves AOX in the wastewater, from both the chlorinating agent and the resin; the EU's best-available-techniques conclusions for textiles call for chlorine-free alternatives. Fluorinated water repellents persist in the environment. As regulatory scrutiny of "natural" claims tightens, that burden carries forward.</p>
-            </article>
-          </div>
-        </div>
+        <a href="#data-story" class="orientation-cue reveal-child" style="transition-delay: 200ms;">The data <span aria-hidden="true">&#8595;</span></a>
       </div>
     </section>
 
@@ -2064,6 +2248,8 @@
         </div>
         <div class="lyten-video-frame">
           <video id="lytenVideo" data-src="assets/video/merino-walk-macro.mp4" preload="none" loop muted playsinline aria-hidden="true"></video>
+          <span class="video-label">Visualisation</span>
+          <button type="button" class="video-toggle" id="videoToggle" aria-controls="lytenVideo">Pause</button>
         </div>
       </div>
     </section>
@@ -2164,10 +2350,42 @@
     </section>
 
     <!-- ══════════════════════════════════════════
+         SECTION 2 — THE PROBLEM
+    ══════════════════════════════════════════ -->
+    <section id="problem" aria-labelledby="problem-headline" class="grain-texture">
+      <div class="reveal">
+        <div class="geo-rule reveal-child" aria-hidden="true"></div>
+        <h2 class="problem-headline reveal-child" id="problem-headline">Every Alternative Involves a Compromise.</h2>
+        <div class="problem-grid reveal-child">
+          <p class="problem-body">
+            Between fashion and performance, the usual way to ask more of a natural fibre has been to add a synthetic one. Wool with polyester. Natural fibres with elastane. Natural-fibre fabrics under synthetic coatings. Each addition solves one problem and leaves another: mixed-fibre recycling, synthetic microfibre release, or a chemical production burden.
+          </p>
+          <details class="problem-more" open>
+          <summary>Why this matters</summary>
+          <div class="data-cards">
+            <article class="data-card">
+              <span class="data-card-label">Microplastic Pathway</span>
+              <p class="data-card-statement">A natural-synthetic blend sheds synthetic microfibres every wash cycle. Recycling the input fibre does not change the shedding behaviour.</p>
+            </article>
+            <article class="data-card">
+              <span class="data-card-label">Blend Complexity</span>
+              <p class="data-card-statement">A bi-component natural-synthetic fabric cannot be recycled as a single clean stream. Fibre separation at scale remains an unresolved infrastructure problem.</p>
+            </article>
+            <article class="data-card">
+              <span class="data-card-label">Chemistry Burden</span>
+              <p class="data-card-statement">Chlorine-based anti-felt treatment leaves AOX in the wastewater, from both the chlorinating agent and the resin; the EU's best-available-techniques conclusions for textiles call for chlorine-free alternatives. Fluorinated water repellents persist in the environment. As regulatory scrutiny of "natural" claims tightens, that burden carries forward.</p>
+            </article>
+          </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
          SECTION 5 — PHILOSOPHY BRIDGE
     ══════════════════════════════════════════ -->
     <section class="philosophy-section reveal" aria-label="Philosophy">
-      <h3 class="philosophy-sub reveal-child">This is not invention.</h3>
+      <p class="philosophy-sub reveal-child">This is not invention.</p>
       <h2 class="philosophy-main">It is recognition.</h2>
     </section>
 
@@ -2404,77 +2622,91 @@
         <div class="exec-list reveal-child">
 
           <div class="exec-item" data-exec-accordion>
+            <h3 class="exec-heading">
             <button class="exec-trigger" aria-expanded="false">
               <span class="exec-num">// 01. INTEGRATION</span>
-              <h3 class="exec-q">Does this require new software?</h3>
+              <span class="exec-q">Does this require new software?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
+            </h3>
             <div class="exec-panel">
               <p class="exec-a">No. The batch record is being built as a standard file (JSON, structured on EPCIS 2.0) that your existing PLM or traceability system can read. It will be referenced on the commercial invoice, so the data and the goods stay together.</p>
             </div>
           </div>
 
           <div class="exec-item" data-exec-accordion>
+            <h3 class="exec-heading">
             <button class="exec-trigger" aria-expanded="false">
               <span class="exec-num">// 02. VERIFICATION</span>
-              <h3 class="exec-q">Where does the data come from, and who checks it?</h3>
+              <span class="exec-q">Where does the data come from, and who checks it?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
+            </h3>
             <div class="exec-panel">
               <p class="exec-a">Fibre data comes from independent AWTA testing of each wool lot before sale. Processing data comes from the documents of each processor that handles the batch. Fabric tests are commissioned from an independent test laboratory, and each result is reported with its method and accreditation status. Where a figure is modelled or measured in-house, the record says so.</p>
             </div>
           </div>
 
           <div class="exec-item" data-exec-accordion>
-            <button class="exec-trigger" aria-expanded="false">
+            <h3 class="exec-heading">
+            <button class="exec-trigger" aria-expanded="true">
               <span class="exec-num">// 03. CERTIFICATION</span>
-              <h3 class="exec-q">Is Superfine Merino-Walk RWS-certified?</h3>
+              <span class="exec-q">Is Superfine Merino-Walk RWS-certified?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
-            <div class="exec-panel">
+            </h3>
+            <div class="exec-panel is-open">
               <p class="exec-a">No, not today. If your brand requires RWS or Materials Matter Standard certification, tell us at the start: the chain was built with that in mind, and we are willing to apply. Either way, every batch comes with its own record: test results measured on its fibre, and the route it took through each processor.</p>
             </div>
           </div>
 
           <div class="exec-item" data-exec-accordion>
+            <h3 class="exec-heading">
             <button class="exec-trigger" aria-expanded="false">
               <span class="exec-num">// 04. SCALE</span>
-              <h3 class="exec-q">How much can you supply?</h3>
+              <span class="exec-q">How much can you supply?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
+            </h3>
             <div class="exec-panel">
               <p class="exec-a">Today, pilot quantities. All 2026 fibre comes from one estate, Grower Partner 001, and Merino-Walk is in its prototype round. We would rather quote a small confirmed volume than a large projected one. Tell us what you need and when, and we will say plainly whether we can meet it.</p>
             </div>
           </div>
 
           <div class="exec-item" data-exec-accordion>
+            <h3 class="exec-heading">
             <button class="exec-trigger" aria-expanded="false">
               <span class="exec-num">// 05. DEVELOPMENT</span>
-              <h3 class="exec-q">Can we develop a material with you?</h3>
+              <span class="exec-q">Can we develop a material with you?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
+            </h3>
             <div class="exec-panel">
               <p class="exec-a">Yes. Bring a brief: the garment, the handle you want, the conditions it must meet. We develop in natural fibres, finish mechanically, and test each sample round before the next begins. We take on few projects at a time.</p>
             </div>
           </div>
 
           <div class="exec-item" data-exec-accordion>
+            <h3 class="exec-heading">
             <button class="exec-trigger" aria-expanded="false">
               <span class="exec-num">// 06. NEXT MATERIALS</span>
-              <h3 class="exec-q">What comes after Superfine Merino-Walk?</h3>
+              <span class="exec-q">What comes after Superfine Merino-Walk?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
+            </h3>
             <div class="exec-panel">
               <p class="exec-a">Merino-Walk is the first, and the only material in test today. What follows will be made the same way and come with the same kind of record. If there is a natural fibre you want to work with, tell us.</p>
             </div>
           </div>
 
           <div class="exec-item" data-exec-accordion>
+            <h3 class="exec-heading">
             <button class="exec-trigger" aria-expanded="false">
               <span class="exec-num">// 07. FORMATS</span>
-              <h3 class="exec-q">Can we buy the yarn and knit it ourselves?</h3>
+              <span class="exec-q">Can we buy the yarn and knit it ourselves?</span>
               <svg class="exec-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><line x1="7" y1="2" x2="7" y2="12" stroke="currentColor" stroke-width="1.2"/><line x1="2" y1="7" x2="12" y2="7" stroke="currentColor" stroke-width="1.2"/></svg>
             </button>
+            </h3>
             <div class="exec-panel">
               <p class="exec-a">Yes, from the second production round. The yarn is spun for machine knitting. You can mill the knitted fabric in-house, or we can arrange the milling. The batch record covers the yarn up to dispatch. The cloth is also available knitted and milled at full width.</p>
             </div>
@@ -2499,7 +2731,7 @@
         </p>
         <div class="reveal-child">
           <!-- Opens a pre-filled draft in the visitor's own email client; no form, no data stored on the site -->
-          <a class="cta-btn" href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ARole%20%2F%20title%3A%20%5B%20%5D%0D%0ACompany%20%2F%20brand%3A%20%5B%20%5D%0D%0ACountry%3A%20%5B%20%5D%0D%0AProduct%20categories%20%28e.g.%20mid-layer%2C%20outerwear%2C%20knitwear%29%3A%20%5B%20%5D%0D%0AMain%20interest%20%28Superfine%20Merino-Walk%20%2F%20primary%20data%20and%20reporting%20%2F%20material%20development%29%3A%20%5B%20%5D%0D%0AFormat%20%28yarn%20%2F%20cloth%20%2F%20both%29%3A%20%5B%20%5D%0D%0AIndicative%20annual%20volume%20%28metres%20or%20kg%29%3A%20%5B%20%5D%0D%0ATarget%20season%20or%20timeline%3A%20%5B%20%5D%0D%0APreferred%20format%20%28video%20call%20%2F%20in%20person%20%2F%20written%20brief%29%3A%20%5B%20%5D%0D%0AAnything%20else%20we%20should%20know%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A">
+          <a class="cta-btn" href="mailto:info@monoterra.eu?subject=Technical%20briefing%20request%20%E2%80%93%20%5BCompany%5D&body=Hello%20MONO%E2%80%A2TERRA%20team%2C%0D%0A%0D%0AI%20would%20like%20to%20request%20a%20technical%20briefing.%0D%0A%0D%0AName%3A%20%5B%20%5D%0D%0ACompany%3A%20%5B%20%5D%0D%0AFormat%20%28yarn%20%2F%20cloth%20%2F%20both%29%3A%20%5B%20%5D%0D%0AVolume%20and%20timing%20%28optional%29%3A%20%5B%20%5D%0D%0A%0D%0AKind%20regards%2C%0D%0A">
             Request Technical Briefing
           </a>
           <p class="cta-alt">
@@ -2509,34 +2741,24 @@
           </p>
         </div>
 
-        <div class="cta-footer reveal-child">
-          <p>MONOTERRA AB &middot; Stockholm County, Sweden</p>
-          <p class="disclaimer-text">MONO•TERRA™ (MONOTERRA AB) supplies B2B textile materials with primary data to support compliance modelling; we do not provide or guarantee consumer-facing marketing claims.</p>
-          <p style="opacity: 0.45;">&copy; 2026 MONOTERRA AB &middot; Org. nr 559572-5259 &middot; Registered office: Sollentuna &middot; All rights reserved &middot; <a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a></p>
-        </div>
       </div>
     </section>
 
   </main>
+
+  <footer class="site-footer grain-texture">
+    <div class="cta-footer">
+      <p>MONOTERRA AB &middot; Stockholm County, Sweden</p>
+      <p class="disclaimer-text">MONO•TERRA™ (MONOTERRA AB) supplies B2B textile materials with primary data to support compliance modelling; we do not provide or guarantee consumer-facing marketing claims.</p>
+      <p class="legal-line">&copy; 2026 MONOTERRA AB &middot; Org. nr 559572-5259 &middot; Registered office: Sollentuna &middot; All rights reserved &middot; <a href="privacy.html">Privacy Policy</a></p>
+    </div>
+  </footer>
 
   <!-- ══════════════════════════════════════════
        BACK TO TOP
   ══════════════════════════════════════════ -->
   <button class="back-to-top" id="backToTop" aria-label="Back to top">&#9652;</button>
 
-  <!-- ══════════════════════════════════════════
-       COOKIE CONSENT (GDPR)
-  ══════════════════════════════════════════ -->
-  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie consent">
-    <p class="cookie-text">
-      This site uses essential cookies to ensure functionality. No tracking or advertising cookies are used.
-      <a href="privacy.html">Privacy policy</a>.
-    </p>
-    <div class="cookie-actions">
-      <button class="cookie-btn cookie-btn--accept" id="cookieAccept">Accept</button>
-      <button class="cookie-btn cookie-btn--decline" id="cookieDecline">Decline</button>
-    </div>
-  </div>
 
   <!--
     ══════════════════════════════════════════
@@ -2574,20 +2796,34 @@
   -->
 
   <script>
+    // Visitors who ask their device for less motion get a still page
+    var REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ── FRAMING GUARD: this page is not meant to be shown inside another site ──
+    (function () {
+      if (window.top === window.self) return;
+      try { window.top.location = window.self.location.href; } catch (e) { /* blocked: show a notice */ }
+      var note = document.createElement('p');
+      note.className = 'frame-notice';
+      note.textContent = 'This page is shown inside another website. Open monoterra.eu directly.';
+      document.body.insertBefore(note, document.body.firstChild);
+    }());
+
     // ── TERMINAL LINES: orchestrated stagger ──
     (function () {
       var lines = document.querySelectorAll('.terminal-line');
       lines.forEach(function (line, i) {
+        if (REDUCE_MOTION) { line.classList.add('appeared'); return; }
         setTimeout(function () {
           line.classList.add('appeared');
-        }, 900 + i * 280);
+        }, 150 + i * 60);
       });
     }());
 
     // ── SCROLL REVEAL via IntersectionObserver ──
     (function () {
       var els = document.querySelectorAll('.reveal');
-      if (!('IntersectionObserver' in window)) {
+      if (REDUCE_MOTION || !('IntersectionObserver' in window)) {
         els.forEach(function (el) { el.classList.add('visible'); });
         return;
       }
@@ -2607,27 +2843,26 @@
       var btn = document.querySelector('.hamburger-btn');
       var drawer = document.getElementById('mobileDrawer');
       if (!btn || !drawer) return;
+      // While the menu is open, the page behind it is inert so focus stays in the menu
+      var behind = [document.querySelector('main'), document.querySelector('.site-footer'), document.querySelector('.nav-cta-mobile'), document.querySelector('.nav-logo'), document.querySelector('.skip-link'), document.getElementById('cookieBanner'), document.getElementById('backToTop')];
+      drawer.setAttribute('aria-modal', 'true');
+      function setOpen(open) {
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+        drawer.classList.toggle('open', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+        behind.forEach(function (el) { if (el) el.inert = open; });
+        if (open) { var first = drawer.querySelector('a'); if (first) first.focus(); }
+      }
       btn.addEventListener('click', function () {
-        var open = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', !open);
-        btn.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-        drawer.classList.toggle('open', !open);
-        document.body.style.overflow = open ? '' : 'hidden';
+        setOpen(btn.getAttribute('aria-expanded') !== 'true');
       });
       drawer.querySelectorAll('a').forEach(function (link) {
-        link.addEventListener('click', function () {
-          btn.setAttribute('aria-expanded', 'false');
-          btn.setAttribute('aria-label', 'Open menu');
-          drawer.classList.remove('open');
-          document.body.style.overflow = '';
-        });
+        link.addEventListener('click', function () { setOpen(false); });
       });
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && drawer.classList.contains('open')) {
-          btn.setAttribute('aria-expanded', 'false');
-          btn.setAttribute('aria-label', 'Open menu');
-          drawer.classList.remove('open');
-          document.body.style.overflow = '';
+          setOpen(false);
           btn.focus();
         }
       });
@@ -2654,11 +2889,11 @@
 
     // ── HERO SCROLL FADE + NAV BLUR + BACK TO TOP ──
     (function () {
-      var heroFade = document.getElementById('heroContentFade');
       var nav = document.querySelector('.global-nav');
       var hero = document.getElementById('hero');
       var btt = document.getElementById('backToTop');
-      if (!heroFade || !nav || !hero || !btt) return;
+      var cta = document.getElementById('cta');
+      if (!nav || !hero || !btt) return;
 
       var heroHeight = hero.offsetHeight;
       var ticking = false;
@@ -2669,17 +2904,6 @@
         requestAnimationFrame(function () {
           var scrollY = window.pageYOffset;
 
-          // Hero content fade: start fading at 20% scroll, fully gone at 70%
-          var fadeStart = heroHeight * 0.2;
-          var fadeEnd = heroHeight * 0.7;
-          if (scrollY <= fadeStart) {
-            heroFade.style.opacity = '1';
-          } else if (scrollY >= fadeEnd) {
-            heroFade.style.opacity = '0';
-          } else {
-            heroFade.style.opacity = String(1 - (scrollY - fadeStart) / (fadeEnd - fadeStart));
-          }
-
           // Nav blur: activate after scrolling past hero
           if (scrollY > heroHeight * 0.5) {
             nav.classList.add('scrolled');
@@ -2688,7 +2912,8 @@
           }
 
           // Back to top: show after 2 viewport heights
-          if (scrollY > window.innerHeight * 2) {
+          var ctaInView = cta && cta.getBoundingClientRect().top < window.innerHeight;
+          if (scrollY > window.innerHeight * 2 && !ctaInView) {
             btt.classList.add('visible');
           } else {
             btt.classList.remove('visible');
@@ -2705,7 +2930,7 @@
       }, { passive: true });
 
       btt.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: REDUCE_MOTION ? 'auto' : 'smooth' });
       });
     }());
 
@@ -2754,6 +2979,12 @@
           }
         });
       });
+    }());
+
+    // ── PROBLEM SECTION: on phones, the three cards sit behind "Why this matters" ──
+    (function () {
+      var more = document.querySelector('.problem-more');
+      if (more && window.matchMedia('(max-width: 768px)').matches) more.open = false;
     }());
 
     // ── DATA STORY: scrollytelling visual swap ──
@@ -2828,10 +3059,7 @@
         }
       };
       var cycleValues = [
-        "batch-level provenance available",
-        "single-fibre keratin stream",
-        "cradle-to-gate footprint: primary",
-        "EPR eco-modulation: mono-material"
+        "batch-level provenance available"
       ];
       var cycleIdx = 0;
       function syntaxHighlight(json) {
@@ -2872,8 +3100,12 @@
       var line1 = document.getElementById('circLine1');
       var word = document.getElementById('disassembleWord');
       if (!section || !line1 || !word) return;
+      if (REDUCE_MOTION) return;
+      // The readable word stays put. An aria-hidden echo of it sits on top and drifts apart.
       var text = word.textContent;
-      word.innerHTML = '';
+      var echo = document.createElement('span');
+      echo.className = 'disassemble-echo';
+      echo.setAttribute('aria-hidden', 'true');
       var letters = [];
       for (var i = 0; i < text.length; i++) {
         var span = document.createElement('span');
@@ -2882,9 +3114,10 @@
         span.dataset.dx = String((Math.random() - 0.5) * 140);
         span.dataset.dy = String(30 + Math.random() * 70);
         span.dataset.rot = String((Math.random() - 0.5) * 50);
-        word.appendChild(span);
+        echo.appendChild(span);
         letters.push(span);
       }
+      word.appendChild(echo);
       var ticking = false;
       function onScroll() {
         if (ticking) return;
@@ -2911,7 +3144,7 @@
               var dy = parseFloat(span.dataset.dy) * progress;
               var rot = parseFloat(span.dataset.rot) * progress;
               span.style.transform = 'translate(' + dx + 'px, ' + dy + 'px) rotate(' + rot + 'deg)';
-              span.style.opacity = String(Math.max(0, 1 - progress * 1.3));
+              span.style.opacity = String(Math.max(0, 0.5 - progress * 0.6));
             });
           } else {
             letters.forEach(function (span) {
@@ -2987,6 +3220,7 @@
       var section = document.querySelector('.philosophy-section');
       var main = section && section.querySelector('.philosophy-main');
       if (!section || !main) return;
+      if (REDUCE_MOTION) { main.classList.add('phil-visible'); return; }
       var revealed = false;
       var ticking = false;
       function onScroll() {
@@ -3022,7 +3256,7 @@
       if (!band) return;
       var outgoing = band.querySelector('.transition-line--outgoing');
       var incoming = band.querySelector('.transition-line--incoming');
-      if (!outgoing || !incoming) return;
+      if (!outgoing || !incoming || REDUCE_MOTION) return;
       var ticking = false;
       function onScroll() {
         if (ticking) return;
@@ -3050,20 +3284,43 @@
       var section = document.getElementById('merino-walk');
       if (!video || !section) return;
       // Load the 2 MB video only when the section is about to come into view
+      var toggle = document.getElementById('videoToggle');
+      var userPaused = REDUCE_MOTION;
+      function setLabel() { if (toggle) toggle.textContent = video.paused ? 'Play' : 'Pause'; }
+      function tryPlay() {
+        if (userPaused) { setLabel(); return; }
+        var play = video.play();
+        if (play && play.then) play.then(setLabel, setLabel); else setLabel();
+      }
       function loadVideo() {
         if (video.getAttribute('src') || !video.dataset.src) return;
+        video.preload = 'auto';
         video.src = video.dataset.src;
-        var play = video.play();
-        if (play && play.catch) play.catch(function () {});
+        tryPlay();
       }
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          if (!video.getAttribute('src')) loadVideo();
+          if (video.paused) { userPaused = false; tryPlay(); } else { userPaused = true; video.pause(); setLabel(); }
+        });
+      }
+      video.addEventListener('pause', setLabel);
+      video.addEventListener('play', setLabel);
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           if (entries[0].isIntersecting) { loadVideo(); io.disconnect(); }
         }, { rootMargin: '600px 0px' });
         io.observe(section);
+        // Pause while off screen, resume when back (unless the visitor paused it)
+        var vis = new IntersectionObserver(function (entries) {
+          if (!video.getAttribute('src')) return;
+          if (entries[0].isIntersecting) { tryPlay(); } else if (!video.paused) { video.pause(); }
+        });
+        vis.observe(video);
       } else {
         loadVideo();
       }
+      if (REDUCE_MOTION) { video.style.opacity = '1'; setLabel(); return; }
       var ticking = false;
       function onScroll() {
         if (ticking) return;

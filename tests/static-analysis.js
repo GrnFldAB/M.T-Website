@@ -119,7 +119,8 @@ assert(html.includes('aria-label="Primary navigation"'), 'Primary nav has aria-l
 // Hamburger button
 assert(html.includes('aria-expanded="false"'), 'Hamburger button has aria-expanded');
 assert(html.includes('aria-controls="mobileDrawer"'), 'Hamburger has aria-controls');
-assert(html.includes('aria-label="Toggle navigation menu"'), 'Hamburger has descriptive aria-label');
+assert(html.includes('aria-controls="mobileDrawer" aria-label="Open menu"'), 'Hamburger has descriptive aria-label');
+assert(html.includes('el.inert = open'), 'Page behind the open menu is inert');
 
 // Mobile drawer
 assert(html.includes('role="dialog"'), 'Mobile drawer has role=dialog');
@@ -253,14 +254,23 @@ assert(html.includes("localStorage.setItem('mt_cookie_consent'"), 'Cookie consen
 assert(html.match(/try\s*\{[\s\S]*?localStorage[\s\S]*?catch/), 'localStorage wrapped in try/catch');
 
 // Terminal animation uses setTimeout stagger
-assert(html.includes('900 + i * 280'), 'Terminal lines use 280ms stagger');
+assert(html.includes('150 + i * 60'), 'Terminal lines use a short 60ms stagger');
+assert(html.includes("matchMedia('(prefers-reduced-motion: reduce)')"), 'Scripts respect reduced motion');
 
 // Back-to-top threshold uses viewport heights
 assert(html.includes('window.innerHeight * 2'), 'Back-to-top uses 2× viewport height threshold');
 
 // Hero fade uses % of hero height (not fixed px)
-assert(html.includes('heroHeight * 0.2'), 'Hero fade start at 20% scroll');
-assert(html.includes('heroHeight * 0.7'), 'Hero fade end at 70% scroll');
+assert(!html.includes('heroFade.style.opacity'), 'Hero text does not fade out while scrolling');
+assert(html.lastIndexOf('@media (prefers-reduced-motion: reduce)') > html.lastIndexOf('.reveal .reveal-child {'), 'Reduced-motion rules come after the reveal rules');
+assert(html.includes('id="videoToggle"'), 'Video has a pause control');
+assert(!html.includes('mix-blend-mode: difference;\n      color: #FAFAF8;\n    }\n') || html.includes('mix-blend-mode: normal;\n      background: var(--sepia-black);'), 'Nav is solid over the hero');
+(function () {
+  const drafts = html.match(/href="mailto:info@monoterra\.eu\?subject=[^"]+"/g) || [];
+  assert(drafts.length >= 3, 'Briefing email draft is linked from the header, menu and closing section');
+  assert(drafts.every(d => (d.match(/%5B%20%5D/g) || []).length === 4), 'Briefing email asks for four fields');
+  assert(new Set(drafts).size === 1, 'Every briefing link opens the same draft');
+}());
 
 // syntaxHighlight XSS safety: & < > are escaped before regex highlighting
 const syntaxFnMatch = html.match(/function syntaxHighlight[\s\S]*?^    \}/m) ||
