@@ -9,7 +9,8 @@
   <meta name="description" content="MONO•TERRA™ is a natural-fibre textile lab working between fashion and performance apparel. First material: Superfine Merino-Walk, milled single-estate merino with a batch-level record.">
   <meta name="copyright" content="© 2026 MONOTERRA AB. Organisationsnummer: 559572-5259. All rights reserved.">
   <link href="assets/fonts/fonts.css" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/_Hero landing image_CMPRSSD.avif" type="image/avif">
+  <link rel="preload" as="image" href="assets/images/hero-landing.avif" type="image/avif">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
 
   <!-- Canonical & Hreflang. Add fr/it/sv alternates only once those pages are live (unpublished alternates are reported as 404s). -->
   <link rel="canonical" href="https://monoterra.eu/">
@@ -1232,7 +1233,7 @@
     .dp-dot { fill: #D4C9B9; }
 
     /* ══════════════════════════════════
-       SECTION 10 — EXECUTION MODEL (FAQ)
+       SECTION 10 — WORKING WITH US (FAQ)
     ══════════════════════════════════ */
     #execution {
       background: var(--warm-off-white);
@@ -1875,7 +1876,7 @@
   <nav class="global-nav reveal" aria-label="Primary navigation">
     <div class="nav-logo">
       <a href="#">
-        <img src="assets/images/260204 M•T™ New Logo_W.svg" alt="MONO•TERRA™ -- Home">
+        <img src="assets/images/260204 M•T™ New Logo_W.svg" alt="MONO•TERRA™ home">
       </a>
     </div>
     <div class="nav-links">
@@ -1909,9 +1910,9 @@
       <!-- HERO BACKGROUND IMAGE -->
       <div class="hero-image-wrapper" aria-hidden="true">
         <picture>
-          <source srcset="assets/images/_Hero landing image_CMPRSSD.avif" type="image/avif">
-          <source srcset="assets/images/_Hero landing image_CMPRSSD.webp" type="image/webp">
-          <img class="hero-image" src="assets/images/hero-landing.jpg" alt="MONO•TERRA™ Terrain" fetchpriority="high" decoding="async">
+          <source srcset="assets/images/hero-landing.avif" type="image/avif">
+          <source srcset="assets/images/hero-landing.webp" type="image/webp">
+          <img class="hero-image" src="assets/images/hero-landing.jpg" alt="" fetchpriority="high" decoding="async">
         </picture>
         <div class="hero-image-overlay"></div>
       </div>
@@ -2062,7 +2063,7 @@
           </div>
         </div>
         <div class="lyten-video-frame">
-          <video id="lytenVideo" src="assets/video/merino-walk-macro.mp4" autoplay loop muted playsinline aria-hidden="true"></video>
+          <video id="lytenVideo" data-src="assets/video/merino-walk-macro.mp4" preload="none" loop muted playsinline aria-hidden="true"></video>
         </div>
       </div>
     </section>
@@ -2232,7 +2233,7 @@
           <div class="ds-segment" data-ds-visual="json">
             <div class="ds-segment-rule" aria-hidden="true"></div>
             <span class="ds-eyebrow">What Travels With Every Batch</span>
-            <h3 class="ds-headline">Structured Data. Every Transaction.</h3>
+            <h3 class="ds-headline">Structured Data. Every Batch.</h3>
             <p class="ds-body">Each Merino-Walk batch record is being structured on EPCIS 2.0 and GS1 Digital Link, so that it can be imported into a brand's PLM, reporting or passport systems.</p>
             <p class="ds-body">The record captures provenance, fibre specification, certification status, and chain-of-custody events from farm gate to finished material handoff.</p>
           </div>
@@ -2395,11 +2396,11 @@
 
 
     <!-- ══════════════════════════════════════════
-         SECTION 10 — EXECUTION MODEL (FAQ)
+         SECTION 10 — WORKING WITH US (FAQ)
     ══════════════════════════════════════════ -->
     <section id="execution" aria-labelledby="exec-headline">
       <div class="reveal">
-        <h2 class="exec-headline reveal-child" id="exec-headline">Execution Model.</h2>
+        <h2 class="exec-headline reveal-child" id="exec-headline">Working With Us.</h2>
         <div class="exec-list reveal-child">
 
           <div class="exec-item" data-exec-accordion>
@@ -3048,6 +3049,21 @@
       var video = document.getElementById('lytenVideo');
       var section = document.getElementById('merino-walk');
       if (!video || !section) return;
+      // Load the 2 MB video only when the section is about to come into view
+      function loadVideo() {
+        if (video.getAttribute('src') || !video.dataset.src) return;
+        video.src = video.dataset.src;
+        var play = video.play();
+        if (play && play.catch) play.catch(function () {});
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { loadVideo(); io.disconnect(); }
+        }, { rootMargin: '600px 0px' });
+        io.observe(section);
+      } else {
+        loadVideo();
+      }
       var ticking = false;
       function onScroll() {
         if (ticking) return;
