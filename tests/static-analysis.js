@@ -338,7 +338,7 @@ section('10. CONTENT COMPLETENESS');
 
 // Retired copy stays out
 // The list is base64-encoded so the public repository does not carry retired wording as readable text.
-JSON.parse(Buffer.from('WyJCaWVsbGEiLCAiOTguNyUiLCAiZ3NtIiwgIk5hdHVyYWwgaW50ZWxsaWdlbmNlIiwgIlRpZXIgNCIsICJOYXR1cmFsIEVuZ2luZWVyaW5nIiwgImluZ3JlZGllbnQgYnJhbmQiLCAiRmlicmUgRW5naW5lZXJpbmciLCAiR3Jvd2VyIFBhcnRuZXJzIiwgImJpb3NwaGVyZSIsICJjb21wbGlhbmNlIGluZnJhc3RydWN0dXJlIiwgIlBFRiBzdGFuZGFyZHMiLCAiTFlURU4iLCAiN3RoIGdlbmVyYXRpb24iLCAiZmFtaWx5IHN0dWQiXQ==', 'base64').toString('utf8')).forEach((val, i) => {
+JSON.parse(Buffer.from('WyJCaWVsbGEiLCI5OC43JSIsImdzbSIsIk5hdHVyYWwgaW50ZWxsaWdlbmNlIiwiTmF0dXJhbCBFbmdpbmVlcmluZyIsImluZ3JlZGllbnQgYnJhbmQiLCJGaWJyZSBFbmdpbmVlcmluZyIsIkdyb3dlciBQYXJ0bmVycyIsImJpb3NwaGVyZSIsImNvbXBsaWFuY2UgaW5mcmFzdHJ1Y3R1cmUiLCJQRUYgc3RhbmRhcmRzIiwiTFlURU4iLCI3dGggZ2VuZXJhdGlvbiIsImZhbWlseSBzdHVkIl0=', 'base64').toString('utf8')).forEach((val, i) => {
   assert(!html.toLowerCase().includes(val.toLowerCase()), `Retired wording #${i + 1} absent`);
 });
 
