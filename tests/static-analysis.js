@@ -327,7 +327,7 @@ assert(ctaHref && ctaHref[1] && !ctaHref[1].includes('#'), 'CTA button href is a
 section('10. CONTENT COMPLETENESS');
 
 // Key brand terms present
-['MONO•TERRA', 'Superfine Merino-Walk', 'MONOTERRA AB', '559572-5259', 'Victoria, Australia', 'natural-fibre textile lab', 'Quiet Performance. Unbroken Traceability.'].forEach(term => {
+['MONO•TERRA', 'Superfine Merino-Walk', 'MONOTERRA AB', '559572-5259', 'Victoria, Australia', 'single-origin merino house', 'Quiet Performance. Unbroken Traceability.'].forEach(term => {
   assert(html.includes(term), `Brand term "${term}" present in copy`);
 });
 
